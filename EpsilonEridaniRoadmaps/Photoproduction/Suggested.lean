@@ -1,4 +1,5 @@
 import EpsilonEridani
+import Mathlib.Probability.Distributions.Poisson.Basic
 
 /-!
 # Photoproduction and ultra-peripheral collisions: representative target signatures
@@ -297,5 +298,122 @@ theorem breitWheeler_threshold {alpha m : ℝ} (halpha : 0 < alpha) (hm : 0 < m)
     ∃ c : ℝ, 0 < c ∧
       Filter.Tendsto (fun W => breitWheeler alpha m W / beta m W)
         (nhdsWithin (2 * m) (Set.Ioi (2 * m))) (nhds c) := sorry
+
+/-! ## Layer 7: forward-neutron classes and the two-fold photon-energy ambiguity -/
+
+/-- The radial factor `x K₁(x)` of the impact-parameter flux is strictly decreasing on the positive
+reals. With its limit one at the origin this gives the inverse-square bounds on the excitation
+number. -/
+theorem strictAntiOn_mul_besselK1 :
+    StrictAntiOn (fun x : ℝ => x * besselK1 x) (Set.Ioi 0) := sorry
+
+/-- The Bessel ratio behind the hardness ordering of the class-tagged fluxes. -/
+theorem strictMonoOn_mul_besselK0_div_besselK1 :
+    StrictMonoOn (fun x : ℝ => x * besselK0 x / besselK1 x) (Set.Ioi 0) := sorry
+
+/-- The Lorentz factor of a source with collider-frame Lorentz factor `g₁` in the rest frame of a
+nucleus moving in the opposite direction with collider-frame Lorentz factor `g₂`. -/
+noncomputable def relativeGamma (g₁ g₂ : ℝ) : ℝ :=
+  g₁ * g₂ + Real.sqrt ((g₁ ^ 2 - 1) * (g₂ ^ 2 - 1))
+
+/-- For equal Lorentz factors the relative Lorentz factor is `2γ² − 1`. -/
+theorem relativeGamma_self {g : ℝ} (hg : 1 ≤ g) : relativeGamma g g = 2 * g ^ 2 - 1 := sorry
+
+/-- A source as seen from the rest frame of a nucleus of collider-frame Lorentz factor `gTarget`
+moving in the opposite direction: the same charge, mass and radius, with the Lorentz factor
+replaced. -/
+noncomputable def ChargedSource.inRestFrameOf (s : ChargedSource) (gTarget : ℝ) : ChargedSource :=
+  { s with gamma := relativeGamma s.gamma gTarget }
+
+/-- The excitation number at separation `bSep`: the impact-parameter flux of the source, seen from
+the rest frame of the absorbing nucleus, folded with the photoabsorption cross section `sigmaEMD`
+for neutron emission. It is not a probability and is not bounded by one. -/
+noncomputable def excitationNumber (alpha : ℝ) (s : ChargedSource) (gTarget : ℝ)
+    (sigmaEMD : ℝ → ℝ) (bSep : ℝ) : ℝ :=
+  ∫ k in Set.Ioi (0 : ℝ), photonFluxImpact alpha (s.inRestFrameOf gTarget) bSep k * sigmaEMD k
+
+/-- The inverse-square bound on the excitation number. -/
+theorem excitationNumber_le {alpha : ℝ} {s : ChargedSource} {gTarget bSep : ℝ}
+    {sigmaEMD : ℝ → ℝ} (halpha : 0 ≤ alpha) (hb : 0 < bSep) (hg : 1 ≤ s.gamma)
+    (hgT : 1 ≤ gTarget) (hsigma : ∀ k, 0 ≤ sigmaEMD k)
+    (hint : IntegrableOn (fun k => sigmaEMD k / k) (Set.Ioi 0)) :
+    excitationNumber alpha s gTarget sigmaEMD bSep
+      ≤ alpha * s.charge ^ 2 / (Real.pi ^ 2 * bSep ^ 2)
+        * ∫ k in Set.Ioi (0 : ℝ), sigmaEMD k / k := sorry
+
+/-- The break-up probability in the Poisson model, as a function of the excitation number. The
+model is part of the name: the excitation number itself is never called a probability. -/
+noncomputable def breakupProbabilityPoisson (m : ℝ) : ℝ := 1 - Real.exp (-m)
+
+/-- The break-up probability is the Poisson mass of at least one excitation. -/
+theorem poissonMeasure_real_setOf_one_le (m : NNReal) :
+    (ProbabilityTheory.poissonMeasure m).real {n : ℕ | 1 ≤ n}
+      = breakupProbabilityPoisson (m : ℝ) := sorry
+
+/-- The break-up probability lies in the half-open unit interval. -/
+theorem breakupProbabilityPoisson_mem_Ico {m : ℝ} (hm : 0 ≤ m) :
+    breakupProbabilityPoisson m ∈ Set.Ico (0 : ℝ) 1 := sorry
+
+/-- The break-up probability differs from the excitation number by at most half its square. -/
+theorem sub_breakupProbabilityPoisson_le {m : ℝ} (hm : 0 ≤ m) :
+    m - breakupProbabilityPoisson m ≤ m ^ 2 / 2 := sorry
+
+/-- The neutron tag of one nucleus, as a two-case datatype. -/
+inductive NeutronTag where
+  /-- No neutron emitted. -/
+  | zero : NeutronTag
+  /-- At least one neutron emitted. -/
+  | x : NeutronTag
+  deriving DecidableEq, Repr
+
+/-- The probability of a tag for a nucleus of break-up probability `p`. -/
+noncomputable def NeutronTag.weight (p : ℝ) : NeutronTag → ℝ
+  | .zero => 1 - p
+  | .x => p
+
+/-- The weight of an ordered class under the break-up factorisation hypothesis: the product of the
+tag probabilities of the two nuclei, with break-up probabilities `p₁` and `p₂`. -/
+noncomputable def classWeight (p₁ p₂ : ℝ) (c : NeutronTag × NeutronTag) : ℝ :=
+  NeutronTag.weight p₁ c.1 * NeutronTag.weight p₂ c.2
+
+/-- The four ordered class weights sum to one. -/
+theorem classWeight_sum (p₁ p₂ : ℝ) :
+    classWeight p₁ p₂ (NeutronTag.zero, NeutronTag.zero)
+      + classWeight p₁ p₂ (NeutronTag.zero, NeutronTag.x)
+      + classWeight p₁ p₂ (NeutronTag.x, NeutronTag.zero)
+      + classWeight p₁ p₂ (NeutronTag.x, NeutronTag.x) = 1 := sorry
+
+/-- The class-tagged flux: the impact-parameter flux integrated over the transverse plane with a
+survival factor `surv` and a class weight `w`, both functions of the separation. -/
+noncomputable def taggedFlux (alpha : ℝ) (s : ChargedSource) (surv w : ℝ → ℝ) (k : ℝ) : ℝ :=
+  2 * Real.pi * ∫ b in Set.Ioi (0 : ℝ), b * photonFluxImpact alpha s b k * surv b * w b
+
+/-- The energy of the photon emitted by source 1, which moves in the positive direction, for a
+system of mass `M` produced at rapidity `y`. -/
+noncomputable def kPlus (M y : ℝ) : ℝ := M / 2 * Real.exp y
+
+/-- The energy of the photon emitted by source 2 for the same system. -/
+noncomputable def kMinus (M y : ℝ) : ℝ := M / 2 * Real.exp (-y)
+
+/-- The two photon energies at one rapidity have a product fixed by the mass alone. -/
+theorem kPlus_mul_kMinus (M y : ℝ) : kPlus M y * kMinus M y = M ^ 2 / 4 := sorry
+
+/-- The direct terms of the rapidity-differential cross section for a flux `n` and a photonuclear
+cross section `sigma`, both functions of the photon energy in the collider frame. -/
+noncomputable def dSigmaDyDirect (n sigma : ℝ → ℝ) (M y : ℝ) : ℝ :=
+  kPlus M y * n (kPlus M y) * sigma (kPlus M y)
+    + kMinus M y * n (kMinus M y) * sigma (kMinus M y)
+
+/-- In a symmetric collision the direct terms are even in rapidity. -/
+theorem dSigmaDyDirect_neg (n sigma : ℝ → ℝ) (M y : ℝ) :
+    dSigmaDyDirect n sigma M (-y) = dSigmaDyDirect n sigma M y := sorry
+
+/-- Unique unfolding: if the ratio of two class fluxes differs at the two photon energies, the
+direct terms in the two classes determine the photonuclear cross section at both energies. -/
+theorem dSigmaDyDirect_unfold_unique {n₁ n₂ sigma sigma' : ℝ → ℝ} {M y : ℝ} (hM : 0 < M)
+    (hdet : n₁ (kPlus M y) * n₂ (kMinus M y) ≠ n₁ (kMinus M y) * n₂ (kPlus M y))
+    (h₁ : dSigmaDyDirect n₁ sigma M y = dSigmaDyDirect n₁ sigma' M y)
+    (h₂ : dSigmaDyDirect n₂ sigma M y = dSigmaDyDirect n₂ sigma' M y) :
+    sigma (kPlus M y) = sigma' (kPlus M y) ∧ sigma (kMinus M y) = sigma' (kMinus M y) := sorry
 
 end EpsilonEridaniRoadmaps.Photoproduction
