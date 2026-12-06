@@ -69,6 +69,11 @@ Included:
   electric field, and the azimuthal modulations it induces.
 - Photon–photon processes: light-by-light scattering, the Breit–Wheeler process, the transverse
   momentum of the produced pair, and their use as calibrations of the flux.
+- Electromagnetic dissociation by additional photon exchange, the forward-neutron classes it
+  defines, and the photon flux tagged by class.
+- The two photon energies that contribute at one rapidity in a symmetric collision, the
+  decomposition of a rapidity distribution into their two terms, and the conditions under which
+  class-tagged distributions determine the photonuclear cross section at both energies.
 
 Not included. Deeply virtual Compton scattering, deeply virtual meson production at finite
 virtuality, and the generalised parton distributions they access belong to
@@ -87,7 +92,10 @@ supplied here. The gravitational form factors that near-threshold quarkonium pho
 hypothesised to access are `HadronMassAndEnergyMomentumTensor`. Final states with electroweak
 gauge bosons or beyond-Standard-Model content produced in photon–photon collisions are
 `ElectroweakAndBSM`; the Standard Model photon–photon processes of Layer 6 are here because they
-calibrate the flux. Radiative corrections to the lepton line, and the distinction between a
+calibrate the flux. The photoabsorption cross sections of nuclei that drive electromagnetic
+dissociation, and the neutron multiplicities of the subsequent de-excitation, are measured inputs
+carried as explicit data in Layer 7; they are not derived in this programme. Radiative corrections
+to the lepton line, and the distinction between a
 Weizsäcker–Williams photon and a bremsstrahlung photon in an electron beam, are
 `RadiativeCorrections`.
 
@@ -178,6 +186,24 @@ and tensor decompositions imported from there rather than duplicated.
     large-argument asymptotics proved. They are stated as a family indexed by order so that the
     definitions can move upstream unchanged. The trap this avoids: making the roadmap contingent on
     an upstream addition; nothing here waits for one.
+
+12. **The excitation number is not a probability, and a neutron class is a property of the final
+    state.** The lowest-order quantity obtained by folding the flux with a photoabsorption cross
+    section is named the excitation number; it is not bounded by one. A break-up probability is
+    obtained from it only through a stated probability model, and the model is part of the name of
+    the definition. A nucleus is tagged when it emits at least one neutron and untagged otherwise;
+    the tag is defined by the final state of the nucleus, not by a detector response, and an
+    excitation that emits no neutron leaves the nucleus untagged. The trap this avoids: class
+    weights built from a first-order quantity that can exceed one at small separation, which do
+    not sum to one and make the tagged fluxes inconsistent with the untagged flux.
+
+13. **The two photon energies at one rapidity carry fixed names and a fixed orientation.** Source 1
+    moves in the positive direction of the beam axis, and rapidity is measured along that axis.
+    `kPlus M y = (M/2) exp(y)` is the energy, in the collinear approximation of 7.3, of the photon
+    emitted by source 1 and absorbed by nucleus 2; `kMinus M y = (M/2) exp(−y)` is that of the
+    photon emitted by source 2 and absorbed by nucleus 1. The corresponding photon–nucleon energies are `W₊` and `W₋`. The trap
+    this avoids: experiments differ in the sign of the rapidity of their forward detectors, and
+    exchanging the two assignments exchanges the low-energy and the high-energy cross section.
 
 ## Existing upstream material used by the roadmap
 
@@ -957,6 +983,263 @@ bosons, which are excluded here; `RadiativeCorrections` for the higher-order cor
 lepton pair. EpsilonEridani's dimensional regularisation, tensor reduction and crossing-symmetry
 material.
 
+---
+
+## Layer 7: forward-neutron classes and the two-fold photon-energy ambiguity
+
+References: Baltz, Klein and Nystrand (2002); Pshenichnov et al. (2001); Guzey, Strikman and Zhalov
+(2014); Contreras (2017); Broz, Contreras and Tapia Takaki (2020); ALICE Collaboration (2023); CMS
+Collaboration (2023); Baltz et al. (2008), section 2.
+
+In a symmetric collision a system observed at one rapidity is produced by photons of two different
+energies, one from each nucleus, and a single rapidity distribution is one equation in two unknown
+photonuclear cross sections. Additional photon exchanges that excite the nuclei to neutron emission
+select smaller separations and therefore harder photon spectra. This layer builds the fluxes tagged
+by the forward-neutron class, proves that they are ordered in hardness, and proves when and how the
+tagged rapidity distributions determine the photonuclear cross section at both energies.
+
+### 7.1 Electromagnetic excitation of one nucleus by the other
+
+The photoabsorption cross section of a nucleus leading to the emission of at least one neutron,
+`sigmaEMD`, is explicit data: a non-negative measurable function of the photon energy in the rest
+frame of the absorbing nucleus, such that `sigmaEMD(k)/k` is integrable on the positive reals. It is
+a measured input in the same sense as the inelastic nucleon–nucleon cross section of 1.3, and
+nothing in this layer derives it. The integrability is a hypothesis of every statement of this
+layer that mentions the excitation number, never a default: a physical cross section vanishes below
+the neutron separation energy and satisfies it, whereas without it the folded integral below can
+diverge, and a divergent integral evaluates to zero in Mathlib's convention.
+
+Define the Lorentz factor of one source in the rest frame of the other. For two sources moving in
+opposite directions with collider-frame Lorentz factors `γ₁` and `γ₂` prove that it is
+`γ₁ γ₂ + √((γ₁² − 1)(γ₂² − 1))`, and that it reduces to `2γ² − 1` for equal Lorentz factors.
+Define the `ChargedSource` seen from that frame as the same charge, mass and radius with the
+Lorentz factor replaced, so that the flux of 1.1 applies to it unchanged.
+
+Prove the property of the radial factor of the flux that the rest of the layer uses: `x K₁(x)` is
+strictly decreasing on the positive reals with supremum one, from the derivative relations and the
+unit-residue pole of `K₁` established in 0.5.
+
+Define the excitation number at separation `bSep` as the integral over photon energy of the
+impact-parameter flux of the source, seen from the rest frame of the absorbing nucleus, times
+`sigmaEMD`. Prove that the folded integrand is integrable at every positive separation, from the
+integrability of `sigmaEMD(k)/k` and the bound `x K₁(x) ≤ 1`, so that the excitation number is a
+convergent integral and not a junk value. Prove that it is non-negative, that it scales with the
+squared charge of the source, and that it is non-increasing in the separation. Prove that it is
+positive and strictly decreasing in the separation when the fine-structure constant is positive, the
+charge of the source is non-zero and `sigmaEMD` is not almost everywhere zero. Prove the
+inverse-square bound: the excitation number is at most
+
+`(Z² α / π²) (1 / bSep²) ∫ sigmaEMD(k) / k dk`,
+
+and when `sigmaEMD` is supported below a photon energy `kmax` it is at least that quantity
+multiplied by `(ξ K₁(ξ))²` at `ξ = kmax bSep / γ`, with `γ` the Lorentz factor of the source in the
+rest frame of the absorber. The two bounds together are the statement that electromagnetic
+dissociation falls as the inverse square of the separation up to the coherence cutoff.
+
+Define the break-up probability of a nucleus at fixed separation in the Poisson model: the number of
+excitations is distributed according to `ProbabilityTheory.poissonMeasure` with mean the excitation
+number, and the break-up probability is the mass of the event that this number is at least one.
+Prove that it equals one minus the exponential of minus the excitation number, that it lies in the
+half-open unit interval, that it is non-increasing in the separation and tends to zero as the
+separation grows, and that it differs from the excitation number by at most half its square.
+Convention 12 is discharged here.
+
+### 7.2 Class weights and class-tagged fluxes
+
+Define the neutron tag of one nucleus as a two-case datatype, no neutron or at least one, and the
+ordered class of an event as the pair of tags of the two nuclei. The three classes reported by
+experiments in a symmetric collision are the sets of ordered classes with zero, one and two tagged
+nuclei.
+
+State the break-up factorisation hypothesis: at fixed separation the excitations of the two nuclei
+by additional photon exchange are independent of each other and of the photoproduction process.
+Under it, define the weight of an ordered class at separation `bSep` as the product over the two
+nuclei of the break-up probability of 7.1 for a tagged nucleus and its complement for an untagged
+one. Prove that every weight lies in the unit interval, that the four weights sum to one at every
+separation, that the two single-tagged weights are equal in a symmetric collision, and that the
+untagged weight tends to one as the separation grows.
+
+Define the class-tagged flux as the integral over the transverse plane of the impact-parameter flux
+of 1.1 weighted by a survival factor and by the class weight. The integrand behaves as the survival
+factor times the class weight, divided by the separation, at small separation, so the statements
+about the class-tagged flux carry the hypothesis that this quotient is integrable on a bounded
+interval `(0, b₀]`. The black-disk factor of 1.3 satisfies it; for the thickness-function factor it
+is a hypothesis on the density profile and is stated as one. No hypothesis is imposed at large
+separation: prove that for every positive photon energy the integrand is integrable there, for
+every class including the untagged one, from the exponential decay of `K₁` in 0.5 and the
+boundedness of the survival factor and the class weight.
+
+Prove the following.
+
+1. The flux sum rule: the class-tagged fluxes are non-negative and sum over the four ordered classes
+   to the survival-weighted flux of 1.3.
+2. The Bessel ratio: `x K₀(x) / K₁(x)` is strictly increasing on the positive reals. Consequently,
+   for photon energies `k₁ < k₂`, the ratio of the impact-parameter flux at `k₂` to that at `k₁` is
+   strictly decreasing in the separation.
+3. The hardness ordering: in a symmetric collision with a positive, strictly decreasing break-up
+   probability, the ratio of the double-tagged to the single-tagged flux and the ratio of the
+   single-tagged to the untagged flux are strictly increasing functions of the photon energy. This
+   follows from item 2 and the monotonicity of the weight ratios in the separation, and it is the
+   precise sense in which a neutron tag hardens the photon spectrum.
+4. The tagged fluxes carry no logarithm: for a class with at least one tagged nucleus, the photon
+   energy times the class-tagged flux converges, as the photon energy tends to zero, to
+   `(2 Z² α / π)` times the integral over the positive reals of the survival factor times the class
+   weight divided by the separation. Prove that this integral converges: near zero by the hypothesis
+   above, and at large separation because the weight of a class with a tagged nucleus is bounded by
+   the excitation number and hence by the inverse-square bound of 7.1. The untagged weight tends to
+   one, the corresponding integral diverges, and the untagged flux retains the logarithm of 0.5.
+
+### 7.3 The two photon energies at one rapidity
+
+Fix the beam axis so that source 1 moves in the positive direction, and take light-cone components
+in the normalisation of `EpsilonEridani.Relativity.LightConeBasis`. For a produced system of mass
+`M`, transverse mass `M_T` and rapidity `y`, with the photon emitted by source 1 and absorbed by a
+target of initial momentum `P` and final momentum `P'`, prove from conservation of the plus
+component that
+
+`M_T exp(y) = 2 k + √2 (P⁺ − P'⁺)`
+
+for a real photon of energy `k` collinear with the beam axis, and bound the modulus of the target
+term `√2 (P⁺ − P'⁺)` by `√2` times the larger of the two plus components, each of which is a squared
+transverse mass divided by twice the corresponding minus component. Convention 13 is discharged
+here: define `kPlus M y = (M/2) exp(y)` and `kMinus M y = (M/2) exp(−y)`, and prove that their
+product is `M²/4` and that each is the other evaluated at the opposite rapidity.
+
+Name the approximation these definitions embody. The collinear approximation replaces the exact
+photon energy, which by the relation above depends on the transverse momentum of the produced
+system and on the target recoil, by `kPlus` or `kMinus`. Prove that the exact photon energy differs
+from `kPlus M y` by at most
+
+`kPlus M y · (M_T / M − 1) + (1/√2) max(P⁺, P'⁺)`,
+
+and the corresponding statement for `kMinus`. The collinear approximation is a definition with a
+bounded error, never an identity.
+
+Prove the relation to the photon–target energy from the invariant-mass relations of 0.1: for a
+target nucleon of energy `E` and momentum `p` against the photon direction and mass `m`,
+`W² = m² + 2 k (E + p)`, so that in the massless-target limit the two photon–nucleon energies at
+rapidity `y` satisfy `W₊² = M √s exp(y)`, `W₋² = M √s exp(−y)` and `W₊ W₋ = M √s`, with `√s` the
+nucleon–nucleon centre-of-mass energy.
+
+State the rapidity-differential cross section in a class as the sum of four terms: the two direct
+terms in the collinear approximation,
+
+`kPlus · n_c(kPlus) · σ(W₊) + kMinus · n_c(kMinus) · σ(W₋)`,
+
+with `n_c` the class-tagged flux of 7.2 and the factors of photon energy the Jacobian of the change
+of variable from photon energy to rapidity, which is proved; the kinematic remainder; and the
+interference term of 5.1 integrated over the transverse momentum of the produced system. Prove that
+the sum of the direct terms is an even function of rapidity in a symmetric collision and that the
+two direct terms coincide at zero rapidity.
+
+Define the kinematic remainder as the difference between the two source terms integrated over the
+transverse momentum of the produced system with the flux and the photonuclear cross section
+evaluated at the exact photon energy, and the direct terms above. Prove that its modulus is at most
+the integrated cross section multiplied by the relative oscillation of
+`k ↦ k · n_c(k) · σ(W(k))` over the interval of exact photon energies allowed by the bound above,
+for transverse momenta in the support of the momentum-transfer distribution, and that it vanishes
+when that distribution is concentrated at zero transverse momentum and the target term vanishes.
+
+Prove the bound on the integrated interference term. By the Parseval identity for the transverse
+transform of 3.5 it is an integral over the separation of the overlap between the transverse profile
+of the amplitude at `W₊` and the translate by the separation of the profile at `W₋`. Define the
+normalised overlap as that overlap divided by the product of the `L²` norms of the two profiles.
+The modulus of the interference term is at most twice the geometric mean of the two direct terms
+multiplied by the supremum of the normalised overlap over separations in the support of the survival
+factor, and it vanishes identically when both profiles are supported within half the minimum
+separation. The decomposition into two direct terms is therefore a theorem with two stated
+remainders, not an assumption. Call a class distribution with both remainders subtracted the direct
+distribution of the class.
+
+### 7.4 Unfolding the photonuclear cross section
+
+At fixed rapidity the direct distributions of the classes, in the sense of 7.3, are a linear system
+for the two unknowns `σ(W₊)` and `σ(W₋)`, with the flux matrix whose row for class `c` is
+`(kPlus · n_c(kPlus), kMinus · n_c(kMinus))`. Items 1 to 6 are statements about direct
+distributions; item 7 transfers them to distributions that include the remainders. Prove the
+following.
+
+1. The ambiguity: the sum over classes is the untagged decomposition, by the flux sum rule of 7.2,
+   and its solution set for a given value is a line, with the direction of the line given
+   explicitly. One rapidity distribution does not determine the cross section at either energy.
+2. Unique unfolding: at non-zero rapidity the two-by-two flux matrix of any two of the three
+   classes has non-zero determinant, by the hardness ordering of 7.2, so two direct distributions
+   determine both cross sections. State the solution in closed form by Cramer's rule, using
+   `Mathlib.LinearAlgebra.Matrix.Determinant.Basic`.
+3. The consistency relation: the three direct distributions satisfy one linear relation whose
+   coefficients are determined by the fluxes alone. A violation of it by direct distributions is
+   evidence against the break-up factorisation hypothesis or the flux, and carries no information
+   on the photonuclear cross section.
+4. The positivity cone, stated without division. Write `(a₁, b₁)` and `(a₂, b₂)` for the rows of the
+   flux matrix of two classes, `d₁` and `d₂` for their direct distributions, and
+   `det = a₁ b₂ − a₂ b₁`. The unfolded cross sections are both non-negative if and only if
+   `det · (d₁ b₂ − d₂ b₁) ≥ 0` and `det · (a₁ d₂ − a₂ d₁) ≥ 0`. This includes the origin, where both
+   distributions and both cross sections vanish. Prove the corollary in terms of ratios under the
+   additional hypothesis `d₂ > 0`: the condition is then that `d₁ / d₂` lies in the closed interval
+   between `a₁ / a₂` and `b₁ / b₂`, the ratios of the two class fluxes at the two photon energies.
+5. Conditioning: the determinant tends to zero as the rapidity tends to zero. Prove the explicit
+   inverse and the resulting bound on the error of each unfolded cross section in terms of the
+   errors of the two inputs and the inverse determinant.
+6. Zero rapidity: the two photon energies coincide, the flux matrix has rank one, and each direct
+   distribution determines the single cross section separately; the three determinations agree
+   under the hypotheses of 7.2.
+7. Transfer to distributions with remainders. For class distributions equal to the direct
+   distributions plus remainders `r_c`, each bounded in modulus by the sum of the kinematic and
+   interference bounds of 7.3: the cross sections unfolded from two of them differ from the true
+   ones by the image of the remainder vector under the explicit inverse of item 5, with the
+   resulting bound; and the linear form of item 3 evaluated on the three class distributions equals
+   the same form evaluated on the three remainders, so its modulus is at most the sum of the moduli
+   of its coefficients times the remainder bounds. Only a violation exceeding this tolerance is
+   evidence against the hypotheses named in item 3.
+
+### 7.5 Asymmetric collisions and the incoherent channel
+
+For two different sources state the direct terms with the source and the target exchanged between
+them: the flux of source 1 multiplies the photonuclear cross section off nucleus 2 at `W₊`, and the
+flux of source 2 multiplies that off nucleus 1 at `W₋`. Prove that the sum is not even in rapidity
+in general. Define the contamination fraction as the ratio of the term with the lighter source to
+the sum, and prove, from the squared-charge scaling of the flux in 0.5, that it is at most the
+squared ratio of the two charges multiplied by the ratio of the two flux profiles and by the ratio
+of the two photonuclear cross sections, the last taken as data.
+
+For the incoherent channel of 4.3 the target breaks up in the primary process. The probability
+`pN` that the break-up emits at least one neutron is explicit data in the unit interval. Define the
+ordered class weights for incoherent production by replacing the break-up probability `P` of the
+target nucleus by `P + pN − pN P`, the probability that the primary process or an additional
+exchange tags it. Prove that these weights sum to one, and that they reduce to the weights of 7.2
+when `pN` vanishes.
+
+Prove that the ordered single-tagged classes resolve the ambiguity for incoherent production. In a
+symmetric collision the two-by-two flux matrix of the two ordered single-tagged classes has strictly
+positive determinant whenever `pN` is positive, at every rapidity including zero. When `pN` equals
+one, the class in which only nucleus 2 is tagged receives no contribution from the term in which
+nucleus 1 is the target, so each ordered single-tagged class measures one photonuclear cross section
+directly.
+
+### Examples
+
+- The black-disk, inverse-square model: with the excitation number equal to `S / bSep²` and the
+  survival factor the indicator of separations beyond `bmin`, the low-energy limit of the photon
+  energy times the single-tagged flux, summed over its two orderings, is `(2 Z² α / π)` times the
+  integral of
+  `(exp(−u) − exp(−2u)) / u` over `0 < u < S / bmin²`. Prove that it is strictly increasing in
+  `S / bmin²` and bounded by `(2 Z² α / π) log 2`.
+- Zero rapidity: the three classes give three expressions for one photonuclear cross section, and
+  their pairwise ratios are ratios of class-tagged fluxes at a single photon energy.
+- A proton on a nucleus of charge 82: the contamination fraction is at most `1/6724` times the two
+  stated ratios.
+
+### Dependencies
+
+Layer 0 for the Bessel functions and the squared-charge scaling; Layer 1 for the impact-parameter
+flux and the survival factor; Layer 3 for the transverse profile; Layer 4 for the coherent and
+incoherent channels; Layer 5 for the interference term. `EpsilonEridani.Relativity.LightConeBasis`
+for the light-cone components. `Mathlib.Probability.Distributions.Poisson.Basic` for the Poisson
+law, `Mathlib.Probability.Independence.Basic` for the statement of the break-up factorisation
+hypothesis, and `Mathlib.LinearAlgebra.Matrix.Determinant.Basic` for the unfolding.
+`TauCeti.Analysis.SpecialFunctions.IncompleteGamma` for the exponential integrals of the first
+example.
+
 ## Dependency graph
 
 ```
@@ -984,10 +1267,18 @@ Layer 1  impact-parameter    Layer 2  real-photon limit, optical theorem,
                     v
                 Layer 5  two-source interference, photon polarisation
                     |
-                    v
-                Layer 6  Breit-Wheeler, light-by-light, pair transverse
-                         momentum, azimuthal structure
+        +-----------+-----------+
+        |                       |
+        v                       v
+Layer 6  Breit-Wheeler,      Layer 7  electromagnetic dissociation,
+         light-by-light,              forward-neutron classes, tagged
+         pair transverse              fluxes, the two photon energies at
+         momentum, azimuthal          one rapidity, unfolding
+         structure
 ```
+
+Layer 7 also takes the impact-parameter flux and the survival factor directly from Layer 1, the
+transverse profile from Layer 3 and the coherent and incoherent channels from Layer 4.
 
 External inputs, entering at the layer shown: `SmallXAndSaturation` supplies the dipole amplitude
 and its unitarity bound to Layers 3 and 4, and consumes the photon wave functions of Layer 3.
@@ -1046,6 +1337,20 @@ The roadmap is complete when the following can be stated and proved against the 
     Feynman-parameter representation of 6.2, is finite and satisfies the Ward identity, and reduces
     to the Euler–Heisenberg form below the fermion mass with the cross section scaling as the sixth
     power of the energy.
+15. **The classes partition the flux.** The four ordered class weights sum to one at every
+    separation, and the class-tagged fluxes sum to the survival-weighted flux, for every break-up
+    probability with values in the unit interval.
+16. **A neutron tag hardens the spectrum.** In a symmetric collision the ratio of the double-tagged
+    to the single-tagged flux, and of the single-tagged to the untagged flux, is strictly increasing
+    in the photon energy, proved from the strict monotonicity of `x K₀(x) / K₁(x)`.
+17. **Two classes unfold the cross section.** At non-zero rapidity the direct distributions of any
+    two of the three classes determine the photonuclear cross section at both photon energies
+    uniquely, the direct distribution of the third class satisfies a linear relation with
+    coefficients fixed by the fluxes alone, and for distributions that include the kinematic and
+    interference remainders the value of that linear form is bounded by the remainder bounds.
+18. **Ordered classes resolve incoherent production.** For a positive neutron-emission probability
+    of the primary break-up, the flux matrix of the two ordered single-tagged classes has strictly
+    positive determinant at every rapidity, including zero.
 
 ## References
 
@@ -1074,6 +1379,27 @@ The roadmap is complete when the following can be stated and proved against the 
   collisions*, Phys. Rev. Lett. **84** (2000) 2330, arXiv:hep-ph/9909237.
 - F. Krauss, M. Greiner and G. Soff, *Photon and gluon induced processes in relativistic heavy ion
   collisions*, Prog. Part. Nucl. Phys. **39** (1997) 503.
+- I. A. Pshenichnov, J. P. Bondorf, I. N. Mishustin, A. Ventura and S. Masetti, *Mutual heavy ion
+  dissociation in peripheral collisions at ultrarelativistic energies*, Phys. Rev. C **64** (2001)
+  024903, arXiv:nucl-th/0101035.
+- A. J. Baltz, S. R. Klein and J. Nystrand, *Coherent vector meson photoproduction with nuclear
+  breakup in relativistic heavy ion collisions*, Phys. Rev. Lett. **89** (2002) 012301,
+  arXiv:nucl-th/0205031.
+- V. Guzey, M. Strikman and M. Zhalov, *Disentangling coherent and incoherent quasielastic J/ψ
+  photoproduction on nuclei by neutron tagging in ultraperipheral ion collisions at the LHC*, Eur.
+  Phys. J. C **74** (2014) 2942, arXiv:1312.6486.
+- J. G. Contreras, *Gluon shadowing at small x from coherent J/ψ photoproduction data at energies
+  available at the CERN Large Hadron Collider*, Phys. Rev. C **96** (2017) 015203,
+  arXiv:1610.03350.
+- M. Broz, J. G. Contreras and J. D. Tapia Takaki, *A generator of forward neutrons for
+  ultra-peripheral collisions: nOOn*, Comput. Phys. Commun. **253** (2020) 107181,
+  arXiv:1908.08263.
+- ALICE Collaboration, *Energy dependence of coherent photonuclear production of J/ψ mesons in
+  ultra-peripheral Pb–Pb collisions at √s_NN = 5.02 TeV*, JHEP **10** (2023) 119,
+  arXiv:2305.19060.
+- CMS Collaboration, *Probing small Bjorken-x nuclear gluonic structure via coherent J/ψ
+  photoproduction in ultraperipheral Pb–Pb collisions at √s_NN = 5.02 TeV*, Phys. Rev. Lett.
+  **131** (2023) 262301, arXiv:2303.16984.
 - J. J. Sakurai, *Theory of strong interactions*, Ann. Phys. **11** (1960) 1.
 - T. H. Bauer, R. D. Spital, D. R. Yennie and F. M. Pipkin, *The hadronic properties of the photon
   in high-energy interactions*, Rev. Mod. Phys. **50** (1978) 261.
