@@ -199,9 +199,9 @@ and tensor decompositions imported from there rather than duplicated.
 
 13. **The two photon energies at one rapidity carry fixed names and a fixed orientation.** Source 1
     moves in the positive direction of the beam axis, and rapidity is measured along that axis.
-    `kPlus M y = (M/2) exp(y)` is the energy of the photon emitted by source 1 and absorbed by
-    nucleus 2; `kMinus M y = (M/2) exp(−y)` is the energy of the photon emitted by source 2 and
-    absorbed by nucleus 1. The corresponding photon–nucleon energies are `W₊` and `W₋`. The trap
+    `kPlus M y = (M/2) exp(y)` is the energy, in the collinear approximation of 7.3, of the photon
+    emitted by source 1 and absorbed by nucleus 2; `kMinus M y = (M/2) exp(−y)` is that of the
+    photon emitted by source 2 and absorbed by nucleus 1. The corresponding photon–nucleon energies are `W₊` and `W₋`. The trap
     this avoids: experiments differ in the sign of the rapidity of their forward detectors, and
     exchanging the two assignments exchanges the low-energy and the high-energy cross section.
 
@@ -1002,8 +1002,12 @@ tagged rapidity distributions determine the photonuclear cross section at both e
 
 The photoabsorption cross section of a nucleus leading to the emission of at least one neutron,
 `sigmaEMD`, is explicit data: a non-negative measurable function of the photon energy in the rest
-frame of the absorbing nucleus. It is a measured input in the same sense as the inelastic
-nucleon–nucleon cross section of 1.3, and nothing in this layer derives it.
+frame of the absorbing nucleus, such that `sigmaEMD(k)/k` is integrable on the positive reals. It is
+a measured input in the same sense as the inelastic nucleon–nucleon cross section of 1.3, and
+nothing in this layer derives it. The integrability is a hypothesis of every statement of this
+layer that mentions the excitation number, never a default: a physical cross section vanishes below
+the neutron separation energy and satisfies it, whereas without it the folded integral below can
+diverge, and a divergent integral evaluates to zero in Mathlib's convention.
 
 Define the Lorentz factor of one source in the rest frame of the other. For two sources moving in
 opposite directions with collider-frame Lorentz factors `γ₁` and `γ₂` prove that it is
@@ -1017,9 +1021,13 @@ unit-residue pole of `K₁` established in 0.5.
 
 Define the excitation number at separation `bSep` as the integral over photon energy of the
 impact-parameter flux of the source, seen from the rest frame of the absorbing nucleus, times
-`sigmaEMD`. Prove that it is non-negative, that it scales with the squared charge of the source, and
-that it is non-increasing in the separation, strictly when `sigmaEMD` is not almost everywhere zero.
-Prove the inverse-square bound: when `sigmaEMD(k)/k` is integrable, the excitation number is at most
+`sigmaEMD`. Prove that the folded integrand is integrable at every positive separation, from the
+integrability of `sigmaEMD(k)/k` and the bound `x K₁(x) ≤ 1`, so that the excitation number is a
+convergent integral and not a junk value. Prove that it is non-negative, that it scales with the
+squared charge of the source, and that it is non-increasing in the separation. Prove that it is
+positive and strictly decreasing in the separation when the fine-structure constant is positive, the
+charge of the source is non-zero and `sigmaEMD` is not almost everywhere zero. Prove the
+inverse-square bound: the excitation number is at most
 
 `(Z² α / π²) (1 / bSep²) ∫ sigmaEMD(k) / k dk`,
 
@@ -1052,11 +1060,14 @@ separation, that the two single-tagged weights are equal in a symmetric collisio
 untagged weight tends to one as the separation grows.
 
 Define the class-tagged flux as the integral over the transverse plane of the impact-parameter flux
-of 1.1 weighted by a survival factor and by the class weight. The integrand behaves as the weight
-divided by the separation at small separation, so the definition carries the hypothesis that the
-survival factor times the class weight, divided by the separation, is integrable on the positive
-reals. The black-disk factor of 1.3 satisfies it; for the thickness-function factor it is a
-hypothesis on the density profile and is stated as one.
+of 1.1 weighted by a survival factor and by the class weight. The integrand behaves as the survival
+factor times the class weight, divided by the separation, at small separation, so the statements
+about the class-tagged flux carry the hypothesis that this quotient is integrable on a bounded
+interval `(0, b₀]`. The black-disk factor of 1.3 satisfies it; for the thickness-function factor it
+is a hypothesis on the density profile and is stated as one. No hypothesis is imposed at large
+separation: prove that for every positive photon energy the integrand is integrable there, for
+every class including the untagged one, from the exponential decay of `K₁` in 0.5 and the
+boundedness of the survival factor and the class weight.
 
 Prove the following.
 
@@ -1072,9 +1083,11 @@ Prove the following.
    precise sense in which a neutron tag hardens the photon spectrum.
 4. The tagged fluxes carry no logarithm: for a class with at least one tagged nucleus, the photon
    energy times the class-tagged flux converges, as the photon energy tends to zero, to
-   `(2 Z² α / π)` times the integral over the separation of the survival factor times the class
-   weight divided by the separation, which is finite by the inverse-square bound of 7.1. The
-   untagged flux retains the logarithm of 0.5.
+   `(2 Z² α / π)` times the integral over the positive reals of the survival factor times the class
+   weight divided by the separation. Prove that this integral converges: near zero by the hypothesis
+   above, and at large separation because the weight of a class with a tagged nucleus is bounded by
+   the excitation number and hence by the inverse-square bound of 7.1. The untagged weight tends to
+   one, the corresponding integral diverges, and the untagged flux retains the logarithm of 0.5.
 
 ### 7.3 The two photon energies at one rapidity
 
@@ -1087,11 +1100,20 @@ component that
 `M_T exp(y) = 2 k + √2 (P⁺ − P'⁺)`
 
 for a real photon of energy `k` collinear with the beam axis, and bound the modulus of the target
-term by the larger of the two plus components, each of which is a squared transverse mass divided
-by twice the corresponding minus component. Convention 13 is discharged here: define
-`kPlus M y = (M/2) exp(y)` and `kMinus M y = (M/2) exp(−y)`, the photon energies at vanishing
-transverse momentum of the produced system and vanishing target term, and prove that their product
-is `M²/4` and that each is the other evaluated at the opposite rapidity.
+term `√2 (P⁺ − P'⁺)` by `√2` times the larger of the two plus components, each of which is a squared
+transverse mass divided by twice the corresponding minus component. Convention 13 is discharged
+here: define `kPlus M y = (M/2) exp(y)` and `kMinus M y = (M/2) exp(−y)`, and prove that their
+product is `M²/4` and that each is the other evaluated at the opposite rapidity.
+
+Name the approximation these definitions embody. The collinear approximation replaces the exact
+photon energy, which by the relation above depends on the transverse momentum of the produced
+system and on the target recoil, by `kPlus` or `kMinus`. Prove that the exact photon energy differs
+from `kPlus M y` by at most
+
+`kPlus M y · (M_T / M − 1) + (1/√2) max(P⁺, P'⁺)`,
+
+and the corresponding statement for `kMinus`. The collinear approximation is a definition with a
+bounded error, never an identity.
 
 Prove the relation to the photon–target energy from the invariant-mass relations of 0.1: for a
 target nucleon of energy `E` and momentum `p` against the photon direction and mass `m`,
@@ -1099,16 +1121,24 @@ target nucleon of energy `E` and momentum `p` against the photon direction and m
 rapidity `y` satisfy `W₊² = M √s exp(y)`, `W₋² = M √s exp(−y)` and `W₊ W₋ = M √s`, with `√s` the
 nucleon–nucleon centre-of-mass energy.
 
-State the rapidity-differential cross section in a class as the sum of three terms: the two direct
-terms
+State the rapidity-differential cross section in a class as the sum of four terms: the two direct
+terms in the collinear approximation,
 
 `kPlus · n_c(kPlus) · σ(W₊) + kMinus · n_c(kMinus) · σ(W₋)`,
 
 with `n_c` the class-tagged flux of 7.2 and the factors of photon energy the Jacobian of the change
-of variable from photon energy to rapidity, which is proved; and the interference term of 5.1
-integrated over the transverse momentum of the produced system. Prove that the sum of the direct
-terms is an even function of rapidity in a symmetric collision and that the two direct terms
-coincide at zero rapidity.
+of variable from photon energy to rapidity, which is proved; the kinematic remainder; and the
+interference term of 5.1 integrated over the transverse momentum of the produced system. Prove that
+the sum of the direct terms is an even function of rapidity in a symmetric collision and that the
+two direct terms coincide at zero rapidity.
+
+Define the kinematic remainder as the difference between the two source terms integrated over the
+transverse momentum of the produced system with the flux and the photonuclear cross section
+evaluated at the exact photon energy, and the direct terms above. Prove that its modulus is at most
+the integrated cross section multiplied by the relative oscillation of
+`k ↦ k · n_c(k) · σ(W(k))` over the interval of exact photon energies allowed by the bound above,
+for transverse momenta in the support of the momentum-transfer distribution, and that it vanishes
+when that distribution is concentrated at zero transverse momentum and the target term vanishes.
 
 Prove the bound on the integrated interference term. By the Parseval identity for the transverse
 transform of 3.5 it is an integral over the separation of the overlap between the transverse profile
@@ -1117,35 +1147,50 @@ normalised overlap as that overlap divided by the product of the `L²` norms of 
 The modulus of the interference term is at most twice the geometric mean of the two direct terms
 multiplied by the supremum of the normalised overlap over separations in the support of the survival
 factor, and it vanishes identically when both profiles are supported within half the minimum
-separation. The decomposition into two direct terms is therefore
-a theorem with a stated remainder, not an assumption.
+separation. The decomposition into two direct terms is therefore a theorem with two stated
+remainders, not an assumption. Call a class distribution with both remainders subtracted the direct
+distribution of the class.
 
 ### 7.4 Unfolding the photonuclear cross section
 
-At fixed rapidity the direct terms in the classes are a linear system for the two unknowns `σ(W₊)`
-and `σ(W₋)`, with the flux matrix whose row for class `c` is
-`(kPlus · n_c(kPlus), kMinus · n_c(kMinus))`. Prove the following.
+At fixed rapidity the direct distributions of the classes, in the sense of 7.3, are a linear system
+for the two unknowns `σ(W₊)` and `σ(W₋)`, with the flux matrix whose row for class `c` is
+`(kPlus · n_c(kPlus), kMinus · n_c(kMinus))`. Items 1 to 6 are statements about direct
+distributions; item 7 transfers them to distributions that include the remainders. Prove the
+following.
 
 1. The ambiguity: the sum over classes is the untagged decomposition, by the flux sum rule of 7.2,
    and its solution set for a given value is a line, with the direction of the line given
    explicitly. One rapidity distribution does not determine the cross section at either energy.
 2. Unique unfolding: at non-zero rapidity the two-by-two flux matrix of any two of the three
-   classes has non-zero determinant, by the hardness ordering of 7.2, so two class distributions
+   classes has non-zero determinant, by the hardness ordering of 7.2, so two direct distributions
    determine both cross sections. State the solution in closed form by Cramer's rule, using
    `Mathlib.LinearAlgebra.Matrix.Determinant.Basic`.
-3. The consistency relation: the three class distributions satisfy one linear relation whose
-   coefficients are determined by the fluxes alone. A violation of it is evidence against the
-   break-up factorisation hypothesis or the flux, and carries no information on the photonuclear
-   cross section.
-4. The positivity cone: the unfolded cross sections are both non-negative if and only if the ratio
-   of the two measured class distributions lies between the ratios of the two class fluxes at the
-   two photon energies.
+3. The consistency relation: the three direct distributions satisfy one linear relation whose
+   coefficients are determined by the fluxes alone. A violation of it by direct distributions is
+   evidence against the break-up factorisation hypothesis or the flux, and carries no information
+   on the photonuclear cross section.
+4. The positivity cone, stated without division. Write `(a₁, b₁)` and `(a₂, b₂)` for the rows of the
+   flux matrix of two classes, `d₁` and `d₂` for their direct distributions, and
+   `det = a₁ b₂ − a₂ b₁`. The unfolded cross sections are both non-negative if and only if
+   `det · (d₁ b₂ − d₂ b₁) ≥ 0` and `det · (a₁ d₂ − a₂ d₁) ≥ 0`. This includes the origin, where both
+   distributions and both cross sections vanish. Prove the corollary in terms of ratios under the
+   additional hypothesis `d₂ > 0`: the condition is then that `d₁ / d₂` lies in the closed interval
+   between `a₁ / a₂` and `b₁ / b₂`, the ratios of the two class fluxes at the two photon energies.
 5. Conditioning: the determinant tends to zero as the rapidity tends to zero. Prove the explicit
    inverse and the resulting bound on the error of each unfolded cross section in terms of the
    errors of the two inputs and the inverse determinant.
-6. Zero rapidity: the two photon energies coincide, the flux matrix has rank one, and each class
-   determines the single cross section separately; the three determinations agree under the
-   hypotheses of 7.2.
+6. Zero rapidity: the two photon energies coincide, the flux matrix has rank one, and each direct
+   distribution determines the single cross section separately; the three determinations agree
+   under the hypotheses of 7.2.
+7. Transfer to distributions with remainders. For class distributions equal to the direct
+   distributions plus remainders `r_c`, each bounded in modulus by the sum of the kinematic and
+   interference bounds of 7.3: the cross sections unfolded from two of them differ from the true
+   ones by the image of the remainder vector under the explicit inverse of item 5, with the
+   resulting bound; and the linear form of item 3 evaluated on the three class distributions equals
+   the same form evaluated on the three remainders, so its modulus is at most the sum of the moduli
+   of its coefficients times the remainder bounds. Only a violation exceeding this tolerance is
+   evidence against the hypotheses named in item 3.
 
 ### 7.5 Asymmetric collisions and the incoherent channel
 
@@ -1298,9 +1343,11 @@ The roadmap is complete when the following can be stated and proved against the 
 16. **A neutron tag hardens the spectrum.** In a symmetric collision the ratio of the double-tagged
     to the single-tagged flux, and of the single-tagged to the untagged flux, is strictly increasing
     in the photon energy, proved from the strict monotonicity of `x K₀(x) / K₁(x)`.
-17. **Two classes unfold the cross section.** At non-zero rapidity the direct terms of any two of
-    the three classes determine the photonuclear cross section at both photon energies uniquely,
-    and the third class satisfies a linear relation with coefficients fixed by the fluxes alone.
+17. **Two classes unfold the cross section.** At non-zero rapidity the direct distributions of any
+    two of the three classes determine the photonuclear cross section at both photon energies
+    uniquely, the direct distribution of the third class satisfies a linear relation with
+    coefficients fixed by the fluxes alone, and for distributions that include the kinematic and
+    interference remainders the value of that linear form is bounded by the remainder bounds.
 18. **Ordered classes resolve incoherent production.** For a positive neutron-emission probability
     of the primary break-up, the flux matrix of the two ordered single-tagged classes has strictly
     positive determinant at every rapidity, including zero.

@@ -327,7 +327,9 @@ noncomputable def ChargedSource.inRestFrameOf (s : ChargedSource) (gTarget : ℝ
 
 /-- The excitation number at separation `bSep`: the impact-parameter flux of the source, seen from
 the rest frame of the absorbing nucleus, folded with the photoabsorption cross section `sigmaEMD`
-for neutron emission. It is not a probability and is not bounded by one. -/
+for neutron emission. It is not a probability and is not bounded by one. The integral converges
+when `sigmaEMD k / k` is integrable, which the statements about it take as a hypothesis; without it
+the value is Lean's junk value `0`. -/
 noncomputable def excitationNumber (alpha : ℝ) (s : ChargedSource) (gTarget : ℝ)
     (sigmaEMD : ℝ → ℝ) (bSep : ℝ) : ℝ :=
   ∫ k in Set.Ioi (0 : ℝ), photonFluxImpact alpha (s.inRestFrameOf gTarget) bSep k * sigmaEMD k
@@ -384,12 +386,14 @@ theorem classWeight_sum (p₁ p₂ : ℝ) :
       + classWeight p₁ p₂ (NeutronTag.x, NeutronTag.x) = 1 := sorry
 
 /-- The class-tagged flux: the impact-parameter flux integrated over the transverse plane with a
-survival factor `surv` and a class weight `w`, both functions of the separation. -/
+survival factor `surv` and a class weight `w`, both functions of the separation. The statements
+about it take integrability of `surv b * w b / b` near zero as a hypothesis; at large separation
+the integrand is integrable for every positive photon energy by the decay of `K₁`. -/
 noncomputable def taggedFlux (alpha : ℝ) (s : ChargedSource) (surv w : ℝ → ℝ) (k : ℝ) : ℝ :=
   2 * Real.pi * ∫ b in Set.Ioi (0 : ℝ), b * photonFluxImpact alpha s b k * surv b * w b
 
-/-- The energy of the photon emitted by source 1, which moves in the positive direction, for a
-system of mass `M` produced at rapidity `y`. -/
+/-- The energy, in the collinear approximation, of the photon emitted by source 1, which moves in
+the positive direction, for a system of mass `M` produced at rapidity `y`. -/
 noncomputable def kPlus (M y : ℝ) : ℝ := M / 2 * Real.exp y
 
 /-- The energy of the photon emitted by source 2 for the same system. -/
@@ -398,8 +402,9 @@ noncomputable def kMinus (M y : ℝ) : ℝ := M / 2 * Real.exp (-y)
 /-- The two photon energies at one rapidity have a product fixed by the mass alone. -/
 theorem kPlus_mul_kMinus (M y : ℝ) : kPlus M y * kMinus M y = M ^ 2 / 4 := sorry
 
-/-- The direct terms of the rapidity-differential cross section for a flux `n` and a photonuclear
-cross section `sigma`, both functions of the photon energy in the collider frame. -/
+/-- The direct terms of the rapidity-differential cross section in the collinear approximation, for
+a flux `n` and a photonuclear cross section `sigma`, both functions of the photon energy in the
+collider frame. The kinematic and interference remainders of 7.3 are not included. -/
 noncomputable def dSigmaDyDirect (n sigma : ℝ → ℝ) (M y : ℝ) : ℝ :=
   kPlus M y * n (kPlus M y) * sigma (kPlus M y)
     + kMinus M y * n (kMinus M y) * sigma (kMinus M y)
@@ -415,5 +420,14 @@ theorem dSigmaDyDirect_unfold_unique {n₁ n₂ sigma sigma' : ℝ → ℝ} {M y
     (h₁ : dSigmaDyDirect n₁ sigma M y = dSigmaDyDirect n₁ sigma' M y)
     (h₂ : dSigmaDyDirect n₂ sigma M y = dSigmaDyDirect n₂ sigma' M y) :
     sigma (kPlus M y) = sigma' (kPlus M y) ∧ sigma (kMinus M y) = sigma' (kMinus M y) := sorry
+
+/-- The positivity cone of the unfolding, without division: for a two-by-two system with rows
+`(a₁, b₁)` and `(a₂, b₂)` and non-zero determinant, the solution is non-negative exactly when the
+two Cramer numerators have the sign of the determinant or vanish. -/
+theorem unfold_nonneg_iff {a₁ b₁ a₂ b₂ d₁ d₂ x z : ℝ} (hdet : a₁ * b₂ - a₂ * b₁ ≠ 0)
+    (h₁ : a₁ * x + b₁ * z = d₁) (h₂ : a₂ * x + b₂ * z = d₂) :
+    (0 ≤ x ∧ 0 ≤ z) ↔
+      0 ≤ (a₁ * b₂ - a₂ * b₁) * (d₁ * b₂ - d₂ * b₁)
+        ∧ 0 ≤ (a₁ * b₂ - a₂ * b₁) * (a₁ * d₂ - a₂ * d₁) := sorry
 
 end EpsilonEridaniRoadmaps.Photoproduction
