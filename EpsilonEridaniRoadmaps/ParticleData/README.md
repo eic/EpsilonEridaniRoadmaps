@@ -94,7 +94,10 @@ this roadmap does not build them: it never integrates over an angle. Statistical
 measurements — likelihoods, coverage, averaging, scale factors as estimators, the combination of
 correlated results — belong to the proposed `StatisticalInference` roadmap, which is not in the
 collection; this roadmap carries uncertainties as data and gives them no probabilistic meaning.
-Partial-wave data proper — phase shifts, inelasticities and amplitude solutions as functions of
+States that are not flavour eigenstates are not catalogue entries: the neutral-kaon mass
+eigenstates have no strangeness, the record of Layer 1 has no value to give them, and a channel
+containing a neutral kaon is stated through the flavour eigenstates. Partial-wave data proper —
+phase shifts, inelasticities and amplitude solutions as functions of
 energy — are not published in the *Review of Particle Physics* and are not part of this roadmap.
 The agreement between the `Float` constants of `EpsilonEridani.Generator` and the catalogue's
 rationals is part of the specification–implementation boundary of `EventGeneration` Layer 6.
@@ -152,9 +155,9 @@ channel-agnostic in the same sense as `QuarkoniaAndExotics` Layer 4, and belongs
    stated map built on `DimEnergy.electronVolt`. The trap: MeV in one module and GeV in another,
    which is the present state of the library.
 
-7. **Spins are in doubled units.** A spin is stored as the natural number `2J`, matching
-   `PhyslibAlpha.Sl2.TriangleRule`, so that half-integer spins need no second type and the
-   triangle condition is the upstream predicate unchanged. The trap: a field named `J` that is an
+7. **Spins are in doubled units.** A spin is stored as the natural number `2J`, matching the
+   `TriangleRule` of `LightNuclei` Layer 0.5, so that half-integer spins need no second type and
+   the triangle condition is that predicate unchanged. The trap: a field named `J` that is an
    integer in one record and twice a half-integer in another.
 
 8. **A quantum number that is not defined is absent, not defaulted.** Charge conjugation is
@@ -198,42 +201,19 @@ channel-agnostic in the same sense as `QuarkoniaAndExotics` Layer 4, and belongs
 
 ## Existing upstream material used by the roadmap
 
+Everything under this heading exists at the revisions this repository pins. Material that other
+roadmaps supply, and that is newer than those revisions, is under the next heading and is cited
+there as a dependency on a roadmap target, not as upstream material.
+
 From EpsilonEridani:
 
-- `EpsilonEridani.QFT.Quarkonium.NRQCD.QuantumNumbers` — the `J^{PC}` record `QuantumNumbers` for
-  an integer-spin, self-conjugate state, the attainability predicate
-  `QuantumNumbers.QqbarAttainable` and its decision procedure. Layer 1 projects a catalogue entry
-  onto this record where the projection is defined, and applies the predicate; it introduces no
-  second `J^{PC}` type.
-- `EpsilonEridani.Particles.Nuclei.Light.Channel` — the two-nucleon partial-wave label
-  `ChannelLabel`, its parity, and the Pauli predicate. Layer 3 generalises this label to
-  constituents of arbitrary spin and re-expresses the two-nucleon label as the instance with two
-  spin-`1/2` constituents, in place.
-- `EpsilonEridani.QuantumMechanics.AngularMomentum.SelectionRulesExtensions` — the triangle rule
-  in doubled units as an arithmetic condition.
-- `EpsilonEridani.QFT.Scattering.Amplitude.Unitarity` — `phaseSpaceMatrix`, `sMatrix`, and the
-  unitarity theorems `sMatrix_mem_unitaryGroup_iff` and its inverse forms, all stated for a family
-  `ρ : n → ℝ` of positive phase-space factors over a finite channel index `n`. Layer 3 supplies
-  such families.
-- `EpsilonEridani.QFT.Scattering.Amplitude.KMatrix` — `kMatrixAmplitude` and
-  `sMatrix_kMatrixAmplitude_mem_unitaryGroup`, stated for nonnegative phase-space factors.
-- `EpsilonEridani.QFT.Scattering.Kinematics.PhaseSpace` — the invariant one-body measure. Used
-  only to fix the normalisation in which the two-body phase-space factor of Layer 3 is quoted.
 - `EpsilonEridani.HepMC3.Basic` — `GenParticle.pdg`, the integer this roadmap's key is.
-- `EpsilonEridani.Particles.Meson.Basic` — `PseudoscalarMeson`, and the entries `piPlus` and
-  `kPlus`, whose masses are real literals in MeV. `EpsilonEridani.Generator.Config` and
-  `EpsilonEridani.Generator.Splitting` hold the electron, proton and `Z` masses as `Float`
-  literals in GeV, and `EpsilonEridani.Particles.Meson.Pdf.Isospin` quotes light-quark masses in
-  a docstring. These are the existing uses of tabulated values; each is brought onto the
-  catalogue as an ordinary refactor once the corresponding entry exists.
+- `EpsilonEridani.Generator.Config` and `EpsilonEridani.Generator.Splitting` — the electron,
+  proton and `Z` masses as `Float` literals in GeV. These are existing uses of tabulated values;
+  their agreement with the catalogue is `EventGeneration` Layer 6, as the scope statement says.
 
-From Physlib and PhyslibAlpha:
+From Physlib:
 
-- `PhyslibAlpha.QuantumMechanics.AngularMomentum.SelectionRules` — `PhyslibAlpha.Sl2.TriangleRule`
-  and its characterisation by the Clebsch-Gordan decomposition. Every coupling condition in Layer
-  3 is this predicate.
-- `PhyslibAlpha.QuantumMechanics.AngularMomentum.ClebschGordanCoefficients` — the coefficients
-  themselves, used by Layer 3 only to state that the wave count is a dimension.
 - `Physlib.Units.WithDim.Energy` — `DimEnergy` and `DimEnergy.electronVolt`, the target of the
   unit bridge of Convention 6.
 
@@ -251,6 +231,33 @@ relativistic Breit-Wigner form.
 From TauCeti: nothing. The material is finite arithmetic and elementary real analysis; no TauCeti
 module is cited, and that is a statement about the mathematics and not an oversight.
 
+## Targets of other roadmaps this roadmap builds on
+
+None of the following is upstream material at the pinned revisions. Each is a target of another
+roadmap in the collection, cited as a dependency; the declaration names are those under which
+`EpsilonEridani` realises the target, given so that a contributor can find it.
+
+- `QuarkoniaAndExotics` Layer 1.4 — the `J^{PC}` record `QuantumNumbers` for an integer-spin,
+  self-conjugate state, the attainability predicate `QuantumNumbers.QqbarAttainable` and its
+  decision procedure. Layer 1 projects a catalogue entry onto this record where the projection is
+  defined, and applies the predicate; it introduces no second `J^{PC}` type.
+- `QuarkoniaAndExotics` Layer 4.2 — `phaseSpaceMatrix`, `sMatrix`, and the unitarity theorems
+  `sMatrix_mem_unitaryGroup_iff` and its inverse forms, all stated for a family `ρ : n → ℝ` of
+  positive phase-space factors over a finite channel index `n`. Layer 3 supplies such families.
+- `QuarkoniaAndExotics` Layer 4.5 — `kMatrixAmplitude` and
+  `sMatrix_kMatrixAmplitude_mem_unitaryGroup`, stated for nonnegative phase-space factors.
+- `LightNuclei` Convention 7 and Layer 0.5 — the two-nucleon partial-wave label `ChannelLabel`,
+  its parity and the Pauli predicate, and the triangle rule in doubled units, `TriangleRule`.
+  Layer 3 generalises the label to constituents of arbitrary spin, re-expresses the two-nucleon
+  label as the instance with two spin-`1/2` constituents, in place, and states every coupling
+  condition through that predicate.
+- `EventGeneration` Layer 0.3 — the invariant one-body measure. Used only to fix the
+  normalisation in which the two-body phase-space factor of Layer 3 is quoted.
+- `MesonStructure` Layer 1 — `PseudoscalarMeson` and the entries `piPlus` and `kPlus`, whose
+  masses are real literals in MeV, and the light-quark masses its isospin statements quote in
+  prose. Each is brought onto the catalogue as an ordinary refactor once the corresponding entry
+  exists.
+
 Genuine absences, and what the roadmap does instead:
 
 - ⚠ **There is no decimal or fixed-precision number type upstream that remembers its printed
@@ -263,12 +270,16 @@ Genuine absences, and what the roadmap does instead:
 - ⚠ **There is no particle catalogue anywhere upstream.** Physlib's `Particles` tree contains the
   Standard Model representations and the quark-mixing matrix as algebraic objects, and no hadron.
   Layer 1 builds the species record.
+- ⚠ **The triangle rule and the Clebsch-Gordan coefficients are absent from Physlib at the pinned
+  revision.** The roadmap therefore takes the triangle rule from the `LightNuclei` target named
+  above and cites no Physlib module for it. The coefficients themselves are not used: Layer 3
+  states its wave count as a count of labels.
 - ⚠ **There is no two-body kinematics for unequal masses in `EpsilonEridani`.** The triangle
   (Källén) function and the breakup momentum are absent. Layer 3 builds them, with their basic
   theory, as kinematics that later roadmaps may use.
 - ⚠ **There is no helicity formalism upstream and none in the collection.** Layer 3 therefore
-  states its wave count as a count of labels and as the dimension of a space of intertwiners, and
-  does not construct helicity amplitudes.
+  states its wave count as a count of labels and of helicity pairs, and does not construct
+  helicity amplitudes.
 
 ## Layer 0: measured quantities
 
@@ -388,11 +399,11 @@ when its record is a fixed point.
 
 ### 1.3 Projection onto the `J^{PC}` record
 
-Define the partial map from a record to `EpsilonEridani.QFT.Quarkonium.QuantumNumbers`, defined
-exactly when the doubled spin is even and parity and charge conjugation are both present. Prove
-that it is injective on the fields it reads, and transport `QqbarAttainable` along it, so that
-"this catalogue entry has `J^{PC}` not attainable by a quark-antiquark pair" is a decidable
-proposition about the entry.
+Define the partial map from a record to the `QuantumNumbers` record of `QuarkoniaAndExotics` Layer
+1.4, defined exactly when the doubled spin is even and parity and charge conjugation are both
+present. Prove that it is injective on the fields it reads, and transport `QqbarAttainable` along
+it, so that "this catalogue entry has `J^{PC}` not attainable by a quark-antiquark pair" is a
+decidable proposition about the entry.
 
 ### 1.4 Species and catalogues
 
@@ -402,7 +413,9 @@ is a finite map from Monte Carlo particle numbers to species, realised as Mathli
 that lookup computes. Define, and prove decidable:
 
 - well-formedness of a catalogue — every record well formed, every mass interval at `k = 1`
-  inside the nonnegative rationals, no key the negative of another;
+  inside the nonnegative rationals, no key zero, and no key the negative of a key. Zero is its
+  own negative, so a species stored at key zero would be returned as its own antiparticle; the
+  numbering scheme assigns zero to no particle;
 - the lookup of an antiparticle through the negated key and the antiparticle map of 1.2, with the
   theorem that it is an involution on the keys it is defined on and preserves mass and width;
 - the isospin-multiplet relation of Convention 9 between a set of entries: equal spin, parity,
@@ -415,18 +428,40 @@ reused inside the full table.
 
 ### 1.5 The Monte Carlo numbering scheme
 
-Define the decoder of the numbering scheme for ordinary mesons and baryons: from the decimal
-digits of a key, the doubled spin through the last digit, the quark content through the flavour
-digits, and the sign convention that fixes which of a conjugate pair is the positive code. Prove:
+Define the *flavour assignment* of the numbering scheme: the partial map from a key to the
+additive quantum numbers of 1.1 — charge and baryon number in thirds, lepton number, strangeness,
+charm, bottomness and topness. It is defined on exactly the following keys:
 
-- the decoder's quark content determines the additive quantum numbers, and those agree with the
-  antiparticle map under negation of the key;
-- the baryon-number and spin compatibility of 1.1 holds for every key the decoder accepts;
-- the set of keys the decoder accepts is decidable.
+- the quark codes 1 to 6: baryon number one third, charge `−1/3` or `2/3`, and for the four heavy
+  flavours a flavour quantum number of magnitude one carrying the sign of the quark's charge —
+  strangeness `−1`, charm `+1`, bottomness `−1`, topness `+1`;
+- the lepton codes 11 to 16: lepton number one, and charge `−1` for the odd codes and zero for
+  the even ones;
+- the gauge and Higgs boson codes 21 to 25: every additive quantum number zero, except the charge
+  `+1` of code 24;
+- the ordinary meson and baryon codes: the sum of the quark values over the quark content the
+  flavour digits denote, with the scheme's sign convention fixing which of a conjugate pair is the
+  positive code;
+- the negative of any of these: the negated values.
 
-The scheme has documented special cases — the neutral kaon mass eigenstates among them. The
-roadmap does not enumerate them in advance: Layer 2 proves, for the pinned table, exactly which
-entries agree with the decoder and which do not.
+It is undefined on every other key, and on the codes 130 and 310 of the neutral-kaon mass
+eigenstates. Their flavour digits denote a quark content of which the state is not an eigenstate:
+strangeness is not defined for them, the record of 1.1 has no value to hold, and none is
+supplied. Define also the decoder of the doubled spin through the last digit of a meson or baryon
+code. Prove:
+
+- the flavour assignment commutes with negation of the key, in agreement with the antiparticle
+  map of 1.2;
+- the spin and fermion-number compatibility of 1.1 holds on every key where both the flavour
+  assignment and the spin decoder are defined, and for the quark and lepton codes with doubled
+  spin one;
+- the domain of the flavour assignment is decidable.
+
+The flavour assignment is the only source of baryon number, lepton number and the four flavour
+quantum numbers in this roadmap. No table lists them and no contributor types them: the pinned
+catalogue of Layer 2 takes them from the key. The scheme has further documented special cases.
+The roadmap does not enumerate them in advance: Layer 2 proves, for the pinned table, exactly
+which entries agree with the spin decoder and which do not.
 
 ### 1.6 Units and lifetimes
 
@@ -458,9 +493,8 @@ cannot both be exact.
 
 ### Dependencies
 
-Layer 0. From Physlib: `DimEnergy.electronVolt`. From EpsilonEridani: the `J^{PC}` record. From
-`QuarkoniaAndExotics`: Layer 1.4 for the attainability predicate, which is consumed and not
-modified.
+Layer 0. From Physlib: `DimEnergy.electronVolt`. From `QuarkoniaAndExotics`: Layer 1.4 for the
+`J^{PC}` record and the attainability predicate, which are consumed and not modified.
 
 ## Layer 2: the published formats and the pinned edition
 
@@ -491,12 +525,12 @@ touches `Float`, because the format's numbers are decimal strings.
 
 ### 2.2 From rows to catalogue entries
 
-Define the map from a row to the catalogue entries it denotes: one entry per Monte Carlo number
-on the line, each with the line's mass and width and the charge its column position assigns.
-Prove that the charges assigned to a line's entries are distinct, that an entry's charge agrees
-with the charge the numbering-scheme decoder of 1.5 derives from its key whenever the decoder
-accepts the key, and that the entries of distinct lines have distinct keys under a stated
-decidable condition on the file.
+Define the map from a row to the catalogue entries it denotes: one entry for each Monte Carlo
+number on the line on which the flavour assignment of 1.5 is defined, each with the line's mass
+and width and the charge its column position assigns. A number on which the flavour assignment
+is undefined is given no entry, because its record could not be completed without inventing a
+value. Prove that the charges assigned to a line's entries are distinct, and that the entries of
+distinct lines have distinct keys under a stated decidable condition on the file.
 
 ### 2.3 The pinned tables
 
@@ -517,7 +551,12 @@ a parser with the same kernel-checked agreement as above. A quantum number the d
 empty parses to an absent field; a string the parser does not recognise fails the proof and is
 never mapped to a default.
 
-The pinned catalogue is the join of the two tables. It is a single definition, in the edition's
+The six remaining fields of the record — baryon number, lepton number, strangeness, charm,
+bottomness and topness — are in neither table. They are the values of the flavour assignment of
+1.5 at the key, and nothing else: no column is read for them and no literal is written.
+
+The pinned catalogue is the join of the two tables with the flavour assignment. It is a single
+definition, in the edition's
 namespace, of the type Layer 1 defines.
 
 ### 2.4 Checked properties of the pinned catalogue
@@ -525,9 +564,13 @@ namespace, of the type Layer 1 defines.
 Each of the following is a theorem about the pinned catalogue, proved by computation:
 
 - it is well formed in the sense of 1.4;
-- the set of entries on which the numbering-scheme decoder of 1.5 and the listed quantum numbers
-  agree, and the complementary set, both exhibited explicitly — so that the scheme's special
-  cases are a derived finite list and not folklore;
+- the three charges of every entry agree: the one the database lists, the one the name column of
+  the mass-and-width file assigns, and the one the flavour assignment of 1.5 derives from the key;
+- the Monte Carlo numbers of the mass-and-width file that are given no entry, because the flavour
+  assignment is undefined on them, exhibited as a finite list;
+- the set of entries on which the spin decoder of 1.5 and the listed spin agree, and the
+  complementary set, both exhibited explicitly — so that the scheme's special cases are a derived
+  finite list and not folklore;
 - the set of entries whose `J^{PC}` is not attainable by a quark-antiquark pair, exhibited;
 - for every isospin multiplet the table lists in full, the multiplet predicate of 1.4, and the
   three-way comparison of 0.3 between the masses of its members at `k = 1`, so that the table's
@@ -558,15 +601,18 @@ E. Byckling and K. Kajantie, *Particle Kinematics*, Wiley (1973); Particle Data 
 
 ### 3.1 The general partial-wave label
 
-Generalise `EpsilonEridani.Particles.Nuclei.ChannelLabel` to two constituents of arbitrary doubled
-spins `2s₁` and `2s₂`: a label is a doubled channel spin `2S`, an orbital angular momentum `L` and
-a doubled total angular momentum `2J`, subject to `TriangleRule (2s₁) (2s₂) (2S)` and
-`TriangleRule (2S) (2L) (2J)`. Prove that for fixed constituent spins and fixed `J` the set of
-labels is finite, exhibit it as a `Finset`, and prove its cardinality: it is the sum over the
-admissible `S` of `2·min(S, J) + 1`. Prove that this number equals the number of pairs of
-helicities `(λ₁, λ₂)`, with `|λᵢ| ≤ sᵢ` in integer steps, satisfying `|λ₁ − λ₂| ≤ J`. Re-express
-the two-nucleon `ChannelLabel` as the case `2s₁ = 2s₂ = 1`, and move the theorems of that module
-that do not use the restriction to the general label.
+Generalise the two-nucleon `ChannelLabel` of `LightNuclei` Layer 0.5 to two constituents of
+arbitrary doubled spins `2s₁` and `2s₂`: a label is a doubled channel spin `2S`, an orbital
+angular momentum `L` and a doubled total angular momentum `2J`, subject to `TriangleRule (2s₁)
+(2s₂) (2S)` and `TriangleRule (2S) (2L) (2J)`. Prove that for fixed constituent spins and fixed
+`J` the set of labels is finite, exhibit it as a `Finset`, and prove its cardinality: it is the
+sum over the admissible `S` of `2·min(S, J) + 1`. Prove that, when `2s₁ + 2s₂ + 2J` is even, this
+number equals the number of pairs of helicities `(λ₁, λ₂)`, with `|λᵢ| ≤ sᵢ` in integer steps,
+satisfying `|λ₁ − λ₂| ≤ J`. The hypothesis is needed: when `2s₁ + 2s₂ + 2J` is odd no `S`
+satisfies both triangle rules and the label set is empty, while the helicity pairs are not — two
+spin-zero constituents and `J = 1/2` give no label and the pair `(0, 0)`. Re-express the
+two-nucleon `ChannelLabel` as the case `2s₁ = 2s₂ = 1`, and move the theorems of that module that
+do not use the restriction to the general label.
 
 ### 3.2 The waves a transition allows
 
@@ -580,9 +626,10 @@ default is supplied. Prove:
   `L ≤ J + s₁ + s₂`;
 - all its members have orbital angular momenta of the same parity, so consecutive allowed `L`
   differ by two;
-- its cardinality equals the number of helicity pairs of 3.1 that are independent under the
-  parity relation between `(λ₁, λ₂)` and `(−λ₁, −λ₂)`, with the count stated in closed form in
-  the two cases distinguished by the sign `P_parent · P₁ · P₂ · (−1)^(J − s₁ − s₂)`;
+- when `2s₁ + 2s₂ + 2J` is even, its cardinality equals the number of helicity pairs of 3.1 that
+  are independent under the parity relation between `(λ₁, λ₂)` and `(−λ₁, −λ₂)`, with the count
+  stated in closed form in the two cases distinguished by the sign `P_parent · P₁ · P₂ · (−1)^(J −
+  s₁ − s₂)`;
 - **identical daughters.** When the two daughters are the same species, only labels with `L + S`
   of the parity fixed by their statistics survive: `L + S` even for bosons and for fermions alike
   once the exchange sign of the spin coupling is included. State the rule through the exchange
@@ -599,7 +646,11 @@ laws is empty. Prove that a spin-zero state of negative parity has no allowed wa
 spin-zero states of negative parity, for any `L`, and that a vector state has none into two
 identical spin-zero states. The labels of 3.1 describe massive constituents, each with its full
 set of `2s + 1` spin projections; a massless constituent is outside the definition, and no
-statement of this layer is applied to one.
+statement of this layer is applied to one. A catalogue entry is *massive* when its mass is
+present and its interval at `k = 1` lies in the positive rationals, which is decidable. The wave
+set of a channel or a decay mode over a catalogue is defined only where both constituents are
+massive and the three parities are present; elsewhere it is undefined, which is a different
+outcome from empty, and no transition is called forbidden on the strength of it.
 
 ### 3.3 Thresholds and the breakup momentum
 
@@ -637,7 +688,8 @@ For a channel family over a catalogue and an energy at which every channel of th
 robustly open, prove that the family of phase-space factors `ρ : n → ℝ` built from *any* masses
 in the catalogue's intervals satisfies `∀ i, 0 < ρ i`. This is the hypothesis of
 `sMatrix_mem_unitaryGroup_iff` and its inverse forms, and of
-`sMatrix_kMatrixAmplitude_mem_unitaryGroup`; state the resulting corollaries for the family. They
+`sMatrix_kMatrixAmplitude_mem_unitaryGroup`, the theorems of `QuarkoniaAndExotics` Layers 4.2 and
+4.5; state the resulting corollaries for the family. They
 say that a real symmetric K-matrix on the channels of the family yields a unitary S-matrix at
 that energy, for every mass assignment the table allows. Prove the companion statement at an
 energy where some channels are robustly closed: restricting the family to its robustly open
@@ -667,11 +719,10 @@ branch points are met along the real axis.
 
 ### Dependencies
 
-Layers 0, 1 and 2. From EpsilonEridani: the unitarity and K-matrix modules and the two-nucleon
-label. From `QuarkoniaAndExotics`: Layer 4.2 and 4.5 for the theorems whose hypotheses 3.5
-discharges, and Layer 4.4 for the sheet count. From `LightNuclei`: Convention 7 and Layer 0.5 for
-the label this layer generalises. From `EventGeneration`: Layer 0.3 for the two-body phase-space
-measure whose mass 3.3 relates `ρ` to.
+Layers 0, 1 and 2. From `QuarkoniaAndExotics`: Layer 4.2 and 4.5 for the theorems whose hypotheses
+3.5 discharges, and Layer 4.4 for the sheet count. From `LightNuclei`: Convention 7 and Layer 0.5
+for the label this layer generalises. From `EventGeneration`: Layer 0.3 for the two-body
+phase-space measure whose mass 3.3 relates `ρ` to.
 
 ## Layer 4: resonance parameters and decay modes
 
@@ -704,17 +755,34 @@ branch with positive real part. Prove:
 
 - the second pole has real part strictly greater than `M` and imaginary part strictly between
   `−Γ/2` and zero, for `M, Γ > 0`;
+- the *convention shift* `δ(M, Γ) = Re √(M² − iMΓ) − M` is compared with a nonnegative number
+  exactly and without approximating a square root: for `M > 0` and `u ≥ 0`, `δ(M, Γ) > u` if and
+  only if `(2(M + u)² − M²)² < M²(M² + Γ²)`, a polynomial inequality that is decidable on
+  rationals;
+- `δ` is strictly increasing in `Γ`, and strictly decreasing in `M` on `Γ ≤ M`;
+- `δ(M, Γ) < Γ²/(8M)` for `Γ > 0`: the leading term is a strict upper bound of the shift;
 - the expansion `√(M² − iMΓ) = M − iΓ/2 + Γ²/(8M) + R`, with an explicit bound on `|R|` by a
-  constant multiple of `Γ³/M²`, valid for `Γ ≤ M`;
-- consequently the two conventions assign pole masses that differ by `Γ²/(8M)` to leading order,
-  with the remainder bounded.
+  constant multiple of `Γ³/M²`, valid for `Γ ≤ M`, as a statement about the two complex numbers.
 
 This layer defines no amplitude: the single-channel Breit-Wigner form and its pole are
 `QuarkoniaAndExotics` Layer 4.9, and the statements here are about the two complex numbers. Then
-classify the pinned catalogue: for each entry with a Breit-Wigner mass and width, the three-way
-comparison at `k = 1` between the convention shift `Γ²/(8M)`, propagated by 0.4, and the mass
-half-width. The exhibited set of entries for which the shift robustly exceeds the quoted mass
-uncertainty is the set for which the convention must be known before the number can be used.
+classify the pinned catalogue. For an entry with a Breit-Wigner mass and width, let `u` be the
+larger of the two half-widths of the mass at `k = 1`. The shift *robustly exceeds* the mass
+uncertainty when `δ(M, Γ) > u` for every `M` in the mass interval and every `Γ` in the width
+interval, and *robustly does not exceed* it when `δ(M, Γ) ≤ u` for every such pair. Where the
+upper endpoint of the width interval is at most the lower endpoint of the mass interval, the two
+monotonicities reduce each statement to the exact criterion at one corner of the box — the upper
+mass and the lower width for the first, the lower mass and the upper width for the second — and
+the classification is a computation. Prove the exhibited three-way partition of those entries
+into robustly exceeding, robustly not exceeding, and undetermined, and exhibit separately the
+entries whose intervals do not satisfy the endpoint condition, which are given no classification.
+The set of entries for which the shift robustly exceeds the quoted mass uncertainty is the set
+for which the convention must be known before the number can be used.
+
+The leading term `Γ²/(8M)` is never the quantity compared. Because it strictly exceeds the
+shift, an interval for it lying above `u` certifies nothing: for `M = 1 ± 0.11` and `Γ = 1` it
+lies above `0.11` throughout, while the shift at the central values is below `0.0987`. Prove this
+instance, so that the trap is a theorem.
 
 ### 4.3 Decay modes
 
@@ -725,35 +793,58 @@ a fourth table, with the same source-beside-data discipline. Modes with generic 
 inclusive products are not two-body modes and are not in it. Define and prove decidable, for a
 mode over a catalogue:
 
-- conservation of electric charge, baryon number and lepton number; conservation of each flavour
-  quantum number; and, where the three parities are present, non-emptiness of the allowed-wave
-  set of 3.2 under each named conservation law;
-- the partial width as the interval product of the branching fraction and the total width;
-- nominal and robust kinematic openness at the parent's nominal mass, through 3.3.
+- conservation of electric charge, baryon number and lepton number, and conservation of each
+  flavour quantum number;
+- the *wave test* under each named conservation law. Its domain is the modes whose two daughters
+  are massive in the sense of 3.2 and whose three parities are present; on that domain its outcome
+  is that the allowed-wave set of 3.2 is nonempty or that it is empty. A mode with a massless
+  daughter — a radiative mode, for instance — or with a parity absent is outside the domain, and
+  the test says nothing about it;
+- the partial width as the interval product of the branching fraction and the total width, where
+  both are measured quantities;
+- the *kinematic comparison* at the parent's nominal mass. Its domain is the modes for which the
+  parent's mass and both daughters' masses are present; on that domain its outcome is the
+  three-way comparison of 0.3 between the daughters' threshold of 3.3 and the parent's mass. A
+  mode with a mass absent is outside the domain: it is neither open nor closed, and an absent
+  mass never classifies a mode as closed.
 
-Prove for the pinned table: every mode whose branching fraction is a measured quantity conserves
-charge, baryon number and lepton number, and the modes that violate one of them form an exhibited
-set, each member carrying a limit; the exhibited set of modes that violate each flavour quantum
-number, which contains every flavour-changing weak decay the table lists; the exhibited set of
-modes, among those with the three parities present, whose allowed-wave set under parity
-conservation is empty, which is the table's own list of parity-violating two-body decays; and the
-exhibited set of modes that are not nominally open at the parent's nominal mass, each with its
-three-way comparison. Each member of that last set is a case in which a width-independent line
-shape is known in advance to be inadequate; the line shapes that handle it are
-`QuarkoniaAndExotics` Layer 4.9.
+Prove for the pinned table:
+
+- every mode whose branching fraction is a measured quantity conserves charge, baryon number and
+  lepton number, and the modes that violate one of them form an exhibited set, each member
+  carrying a limit;
+- the exhibited set of modes that violate each flavour quantum number, which contains every
+  flavour-changing weak decay the table lists;
+- the exhibited partition of the modes into those inside and those outside the domain of the wave
+  test, and, among those inside, the exhibited set of modes whose allowed-wave set under parity
+  conservation is empty. These are the modes *forbidden under parity conservation*: each is a
+  certificate that the decay violates parity. The set is not the table's list of parity-violating
+  decays. A mode with a nonempty parity-conserving wave set may proceed through parity-violating
+  amplitudes as well — `Λ → p π⁻` has an allowed parity-conserving `P` wave and a
+  parity-violating `S` wave — and the quantum numbers of a catalogue do not determine which
+  amplitudes occur;
+- the exhibited partition of the modes into those inside and those outside the domain of the
+  kinematic comparison, and, among those inside, the exhibited set of modes that are not
+  nominally open at the parent's nominal mass, each with its three-way comparison. Each member of
+  that set is a case in which a width-independent line shape is known in advance to be
+  inadequate; the line shapes that handle it are `QuarkoniaAndExotics` Layer 4.9.
 
 ### Examples
 
 - An entry of the pinned catalogue with Breit-Wigner and pole parameters both present, with the
   three-way comparison of its two masses and of its two widths at `k = 1` discharged.
-- The convention shift of 4.2 for one broad and one narrow entry of the pinned catalogue, with the
-  three-way comparison against the mass uncertainty discharged for each.
+- The convention shift of 4.2 for one broad and one narrow entry of the pinned catalogue, with
+  the exact criterion against the mass uncertainty discharged at the two corners for each.
+- The instance `M = 1 ± 0.11`, `Γ = 1`, in which the leading term exceeds the mass uncertainty
+  throughout the interval and the shift does not.
 - A strong two-body mode of the pinned table with its conservation laws discharged, its unique
   allowed wave identified through 3.2, and its partial width as an interval.
-- A weak two-body mode of the pinned table, with strangeness non-conservation and the empty
-  parity-conserving wave set both proved.
+- A weak two-body mode of the pinned table with strangeness non-conservation proved, and a
+  two-pion mode of a kaon with the empty parity-conserving wave set proved.
+- A radiative two-body mode of the pinned table, shown to be outside the domain of the wave test.
 - The exhibited set of modes of the pinned table that are not nominally open at the parent's
-  nominal mass, with the three-way comparison of each member.
+  nominal mass, with the three-way comparison of each member, and the exhibited set of modes for
+  which the comparison is undefined because a mass is absent.
 
 ### Dependencies
 
@@ -810,11 +901,13 @@ These are the specific statements whose presence certifies the roadmap.
 8. Parsing the verbatim data lines of the 2026 mass-and-width file gives the structured rows, by
    kernel computation, and likewise for the quantum-number table.
 9. The pinned 2026 catalogue is well formed.
-10. The entries of the pinned catalogue on which the numbering-scheme decoder and the listed
-    quantum numbers disagree form an exhibited finite set.
-11. For constituent spins `s₁`, `s₂` and total `J`, the number of partial-wave labels equals the
-    number of helicity pairs with `|λ₁ − λ₂| ≤ J`, and with parity conservation the number of
-    allowed labels equals the number of parity-independent helicity pairs.
+10. On every entry of the pinned catalogue the listed charge, the charge of the name column and
+    the charge of the flavour assignment agree; the numbers of the file given no entry, and the
+    entries on which the spin decoder and the listed spin disagree, are exhibited finite sets.
+11. For constituent spins `s₁`, `s₂` and total `J` with `2s₁ + 2s₂ + 2J` even, the number of
+    partial-wave labels equals the number of helicity pairs with `|λ₁ − λ₂| ≤ J`, and with parity
+    conservation the number of allowed labels equals the number of parity-independent helicity
+    pairs; with `2s₁ + 2s₂ + 2J` odd there is no label.
 12. A pseudoscalar has no parity-conserving wave into two pseudoscalars; a vector has none into
     two identical spin-zero particles.
 13. `λ(s, m₁², m₂²) = (s − (m₁ + m₂)²)(s − (m₁ − m₂)²)`; the breakup momentum vanishes exactly at
@@ -827,13 +920,17 @@ These are the specific statements whose presence certifies the roadmap.
     a real symmetric K-matrix yields a unitary S-matrix.
 16. The three-way comparison between the mass of the pinned entry for `χ_c1(3872)` and its nearest
     neutral open-charm threshold is computed, and its outcome is the statement.
-17. `√(M² − iMΓ) = M − iΓ/2 + Γ²/(8M) + R` with `|R|` bounded by a constant multiple of
-    `Γ³/M²` for `Γ ≤ M`.
+17. For `M > 0` and `u ≥ 0`, `Re √(M² − iMΓ) − M > u` if and only if
+    `(2(M + u)² − M²)² < M²(M² + Γ²)`; the shift is strictly below `Γ²/(8M)` for `Γ > 0`; and
+    `√(M² − iMΓ) = M − iΓ/2 + Γ²/(8M) + R` with `|R|` bounded by a constant multiple of `Γ³/M²`
+    for `Γ ≤ M`.
 18. The entries of the pinned catalogue whose Breit-Wigner and pole masses are robustly distinct
     at `k = 1` form an exhibited set.
 19. Every two-body mode of the pinned table with a measured branching fraction conserves charge,
-    baryon number and lepton number; the modes with an empty parity-conserving wave set, and the
-    modes not nominally open at the parent's nominal mass, are exhibited sets.
+    baryon number and lepton number. Among the modes with massive daughters and the three parities
+    present, those forbidden under parity conservation are an exhibited set; among the modes with
+    the three masses present, those not nominally open at the parent's nominal mass are an
+    exhibited set; the modes outside each domain are exhibited and are given no classification.
 
 ## A direction this roadmap does not open
 

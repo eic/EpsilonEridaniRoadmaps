@@ -37,13 +37,14 @@ Fifth, Breit-Wigner and pole parameters are separate fields of `ResonanceParamet
 between them.
 
 Three interfaces of the roadmap are not prototyped here, because the declarations they consume
-are not available at the `EpsilonEridani` revision this repository pins: the projection of a
-`QuantumRecord` onto `EpsilonEridani.QFT.Quarkonium.QuantumNumbers` (Layer 1.3), the
-generalisation of `EpsilonEridani.Particles.Nuclei.ChannelLabel` (Layer 3.1), and the corollaries
-of the unitarity and K-matrix theorems of `EpsilonEridani.QFT.Scattering.Amplitude` (Layer 3.5).
-For the same reason `Triangle` below restates, in doubled units, the condition that the
-implementation takes from `PhyslibAlpha.Sl2.TriangleRule`; it is here so that the label types can
-be written down, and it is not a target.
+are targets of other roadmaps and are not available at the `EpsilonEridani` revision this
+repository pins: the projection of a `QuantumRecord` onto the `QuantumNumbers` record of
+`QuarkoniaAndExotics` Layer 1.4 (Layer 1.3), the generalisation of the two-nucleon `ChannelLabel`
+of `LightNuclei` Layer 0.5 (Layer 3.1), and the corollaries of the unitarity and K-matrix theorems
+of `QuarkoniaAndExotics` Layers 4.2 and 4.5 (Layer 3.5). For the same reason `Triangle` below
+restates, in doubled units, the condition that the implementation takes from the `TriangleRule`
+of `LightNuclei` Layer 0.5; it is here so that the label types can be written down, and it is not
+a target.
 
 `sorry` marks a target, not a defect: every occurrence below is a statement the roadmap asks a
 contributor to prove, or a definition it asks a contributor to supply.
@@ -290,12 +291,17 @@ def find (c : Catalogue) (key : ℤ) : Option Species :=
   | none => (c.lookup (-key)).map Species.anti
 
 /-- A catalogue is well formed when every record is, every mass is nonnegative throughout its
-interval at multiplier one, and no key is the negative of another. -/
+interval at multiplier one, no key is zero, and no key is the negative of a key. Zero is its own
+negative, so a species stored there would be returned by `find` as its own antiparticle. -/
 def IsWellFormed (c : Catalogue) : Prop :=
   (∀ key ∈ c.keys, ∀ s ∈ c.lookup key, s.numbers.IsWellFormed ∧ ∀ m ∈ s.mass, 0 ≤ m.lower 1) ∧
-  ∀ key ∈ c.keys, key ≠ 0 → -key ∉ c.keys
+  ∀ key ∈ c.keys, key ≠ 0 ∧ -key ∉ c.keys
 
 instance : DecidablePred IsWellFormed := sorry
+
+/-- In a well-formed catalogue the negated key of a stored species finds its antiparticle. -/
+theorem find_neg_of_lookup (c : Catalogue) (hc : c.IsWellFormed) {key : ℤ} {s : Species}
+    (h : c.lookup key = some s) : c.find (-key) = some s.anti := sorry
 
 /-- The antiparticle lookup preserves the mass. -/
 theorem mass_find_neg (c : Catalogue) (hc : c.IsWellFormed) (key : ℤ) :
@@ -315,6 +321,46 @@ end Catalogue
 ordinary hadron's number, `n_J = 2J + 1`. -/
 def schemeTwoJ (key : ℤ) : Option ℕ :=
   if key.natAbs % 10 = 0 then none else some (key.natAbs % 10 - 1)
+
+/-- The additive quantum numbers of a record: charge and baryon number in thirds, lepton number,
+strangeness, charm, bottomness and topness. -/
+structure Additive where
+  charge3 : ℤ
+  baryon3 : ℤ
+  lepton : ℤ
+  strangeness : ℤ
+  charm : ℤ
+  bottomness : ℤ
+  topness : ℤ
+deriving DecidableEq
+
+/-- Negation of every additive quantum number. -/
+def Additive.neg (a : Additive) : Additive :=
+  ⟨-a.charge3, -a.baryon3, -a.lepton, -a.strangeness, -a.charm, -a.bottomness, -a.topness⟩
+
+/-- The additive quantum numbers a record carries. -/
+def QuantumRecord.additive (q : QuantumRecord) : Additive :=
+  ⟨q.charge3, q.baryon3, q.lepton, q.strangeness, q.charm, q.bottomness, q.topness⟩
+
+/-- The flavour assignment of the Monte Carlo numbering scheme: the additive quantum numbers of a
+quark, lepton, gauge or Higgs boson code, and of an ordinary meson or baryon code through its
+quark content. It is the only source of baryon number, lepton number and the four flavour quantum
+numbers of a pinned catalogue. It is `none` on every other key, and on the neutral-kaon mass
+eigenstates, which are not strangeness eigenstates. -/
+def schemeAdditive (key : ℤ) : Option Additive := sorry
+
+theorem schemeAdditive_neg (key : ℤ) :
+    schemeAdditive (-key) = (schemeAdditive key).map Additive.neg := sorry
+
+/-- The strange quark: charge `-1/3`, baryon number `1/3`, strangeness `-1`. -/
+theorem schemeAdditive_three : schemeAdditive 3 = some ⟨-1, 1, 0, -1, 0, 0, 0⟩ := sorry
+
+/-- The electron: charge `-1`, lepton number `1`. -/
+theorem schemeAdditive_eleven : schemeAdditive 11 = some ⟨-3, 0, 1, 0, 0, 0, 0⟩ := sorry
+
+/-- The neutral-kaon mass eigenstates are given no additive quantum numbers. -/
+theorem schemeAdditive_neutralKaon : schemeAdditive 130 = none ∧ schemeAdditive 310 = none :=
+  sorry
 
 /-- The reduced Planck constant in GeV seconds, `ħ = h / (2π e)`, from the exact values the
 International System assigns to the Planck constant and the elementary charge. -/
@@ -478,6 +524,37 @@ theorem norm_relativisticPole_sub_le {M Γ : ℝ} (hM : 0 < M) (hΓ : 0 < Γ) (h
     ‖relativisticPole M Γ - ((M : ℂ) - I * (Γ / 2) + (Γ ^ 2 / (8 * M) : ℝ))‖ ≤
       3 * Γ ^ 3 / (8 * M ^ 2) := sorry
 
+/-- The shift of the pole mass between the two Breit-Wigner conventions. -/
+noncomputable def conventionShift (M Γ : ℝ) : ℝ := (relativisticPole M Γ).re - M
+
+/-- The shift is compared with a nonnegative number exactly, by a polynomial inequality: no square
+root is approximated, and on rationals the comparison is decidable. -/
+theorem lt_conventionShift_iff {M Γ u : ℝ} (hM : 0 < M) (hu : 0 ≤ u) :
+    u < conventionShift M Γ ↔ (2 * (M + u) ^ 2 - M ^ 2) ^ 2 < M ^ 2 * (M ^ 2 + Γ ^ 2) := sorry
+
+/-- The leading term is a strict upper bound of the shift, so an interval for the leading term
+lying above an uncertainty does not certify that the shift exceeds it. -/
+theorem conventionShift_lt {M Γ : ℝ} (hM : 0 < M) (hΓ : 0 < Γ) :
+    conventionShift M Γ < Γ ^ 2 / (8 * M) := sorry
+
+theorem strictMonoOn_conventionShift {M : ℝ} (hM : 0 < M) :
+    StrictMonoOn (conventionShift M) (Set.Ici 0) := sorry
+
+/-- On `Γ ≤ M` the shift is strictly decreasing in the mass. -/
+theorem conventionShift_lt_conventionShift {M₁ M₂ Γ : ℝ} (hΓ : 0 < Γ) (h₁ : Γ ≤ M₁)
+    (h : M₁ < M₂) : conventionShift M₂ Γ < conventionShift M₁ Γ := sorry
+
+/-- For `M = 1 ± 0.11` and `Γ = 1` the leading term exceeds the mass uncertainty at every mass
+in the interval, and the shift at the central values does not. -/
+theorem conventionShift_one_one :
+    conventionShift 1 1 < 0.11 ∧ ∀ M ∈ Set.Icc (0.89 : ℝ) 1.11, 0.11 < 1 ^ 2 / (8 * M) := sorry
+
+/-- A species is massive when its mass is present and positive throughout its interval at
+multiplier one. The partial-wave labels describe massive constituents only. -/
+def Species.IsMassive (s : Species) : Prop := ∃ m ∈ s.mass, 0 < m.lower 1
+
+instance (s : Species) : Decidable s.IsMassive := sorry
+
 /-- A two-body decay mode: a parent, an unordered pair of daughters, and a branching fraction
 that is a measurement or a limit. A negative key addresses an antiparticle. -/
 structure TwoBodyMode where
@@ -493,5 +570,28 @@ def TwoBodyMode.Conserves (c : Catalogue) (m : TwoBodyMode) (f : QuantumRecord �
 
 instance (c : Catalogue) (m : TwoBodyMode) (f : QuantumRecord → ℤ) :
     Decidable (m.Conserves c f) := sorry
+
+/-- The wave test: the parity-conserving waves of a mode. It is `none` outside its domain, which
+is the modes with both daughters massive and the three parities present; `none` and `some ∅` are
+different outcomes, and only the second says the mode is forbidden under parity conservation. -/
+def TwoBodyMode.allowedWaves (c : Catalogue) (m : TwoBodyMode) : Option (Finset (ℕ × ℕ)) := sorry
+
+theorem TwoBodyMode.allowedWaves_eq_none_of_not_isMassive (c : Catalogue) (m : TwoBodyMode)
+    {a b : ℤ} (h : m.daughters = s(a, b)) {sa : Species} (ha : sa ∈ c.find a)
+    (hm : ¬ sa.IsMassive) : m.allowedWaves c = none := sorry
+
+/-- The kinematic comparison at multiplier `k` between the daughters' threshold and the parent's
+mass. It is `none` when the parent's mass or a daughter's mass is absent: an absent mass never
+classifies a mode as closed. -/
+def TwoBodyMode.kinematicComparison (c : Catalogue) (m : TwoBodyMode) (k : ℚ) :
+    Option Measured.ThreeWay := sorry
+
+theorem TwoBodyMode.kinematicComparison_eq_none_of_threshold_eq_none (c : Catalogue)
+    (m : TwoBodyMode) (k : ℚ) {a b : ℤ} (h : m.daughters = s(a, b))
+    (ht : c.threshold a b = none) : m.kinematicComparison c k = none := sorry
+
+theorem TwoBodyMode.kinematicComparison_eq_none_of_mass_eq_none (c : Catalogue)
+    (m : TwoBodyMode) (k : ℚ) {p : Species} (hp : p ∈ c.find m.parent) (h : p.mass = none) :
+    m.kinematicComparison c k = none := sorry
 
 end EpsilonEridaniRoadmaps.ParticleData
