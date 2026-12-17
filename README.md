@@ -27,6 +27,7 @@ If you want to write or review a roadmap, start with [CONTRIBUTING.md](CONTRIBUT
 - [Monte Carlo event generation as stochastic processes](EpsilonEridaniRoadmaps/EventGeneration/README.md)
 - [Multi-parton correlations and higher twist](EpsilonEridaniRoadmaps/MultiPartonCorrelations/README.md)
 - [Nuclear parton distributions](EpsilonEridaniRoadmaps/NuclearPartonDistributions/README.md)
+- [Particle data tables as pinned, checked inputs to amplitude analysis](EpsilonEridaniRoadmaps/ParticleData/README.md)
 - [Parton propagation in nuclear matter and collective effects](EpsilonEridaniRoadmaps/NuclearMedium/README.md)
 - [Parton structure and form factors of the pion and kaon](EpsilonEridaniRoadmaps/MesonStructure/README.md)
 - [Photoproduction and ultra-peripheral collisions](EpsilonEridaniRoadmaps/Photoproduction/README.md)

@@ -32,6 +32,7 @@ body:
         - MultiPartonCorrelations
         - NuclearMedium
         - NuclearPartonDistributions
+        - ParticleData
         - Photoproduction
         - QuarkoniaAndExotics
         - RadiativeCorrections
