@@ -1,0 +1,12 @@
+# Progress log: Renormalization
+
+An append-only record of what landed on the Renormalization roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--epsiloneridani-progress:v1 {"from_sha":"e485cfbe9bff3a60b22246bf7d8854a3e6be78a9","prs":[311,315,343,349,373,383],"roadmap":"Renormalization","to_sha":"a054939b949dc2bb0d35d088a98eb4facdd86d75"}-->
+## Renormalization: 2026-06-22 to 2026-12-17 (`e485cfb` to `a054939`)
+
+The [connected graded bialgebra construction](https://eic.github.io/EpsilonEridani/docs/EpsilonEridani/Mathematics/HopfAlgebra/ConnectedGraded.html#EpsilonEridani.HopfAlgebra.ofConnectedGrading) now supplies an antipode, with [Takeuchi’s formula](https://eic.github.io/EpsilonEridani/docs/EpsilonEridani/Mathematics/HopfAlgebra/ConnectedGraded.html#EpsilonEridani.HopfAlgebra.antipode_apply_eq_sum_of_mem_piece) giving its finite convolution sum on each degree. This is the general algebra needed for the graph Hopf algebra; the graph coproduct and its grading have yet to be constructed.
+
+Power counting now has [a finiteness criterion for renormalisation structures](https://eic.github.io/EpsilonEridani/docs/EpsilonEridani/QFT/PerturbationTheory/Renormalization/PowerCounting.html#EpsilonEridani.QFT.PerturbationTheory.Renormalization.TheoryDatum.finite_renormalizationStructures_iff): for a nonempty finite field set, finiteness holds exactly when the theory is renormalisable and field dimensions are positive. The scalar quartic, QED and covariant-gauge QCD data have their coupling dimensions and allowed external structures worked out. For subtraction, [Laurent-series pole part satisfies the weight −1 Rota–Baxter identity](https://eic.github.io/EpsilonEridani/docs/EpsilonEridani/Mathematics/HopfAlgebra/RotaBaxter/PolePart.html#LaurentSeries.isRotaBaxter_polePart), while [meromorphic principal parts pass to formal pole parts](https://eic.github.io/EpsilonEridani/docs/EpsilonEridani/Mathematics/Analysis/Meromorphic/LaurentSeries.html#TauCeti.meromorphicGerms.polePart_laurentSeries). The bridge to the existing Laurent record identifies the pole and finite coefficients, including the factor of two when the regulator is halved. These are subtraction ingredients, not yet a forest formula, BPHZ finiteness theorem or renormalisation-group equation.
