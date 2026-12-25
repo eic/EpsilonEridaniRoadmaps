@@ -402,7 +402,8 @@ as a Dirac-matrix-valued function, with `W` the gauge link of Layer 1.2 and the 
 component conventions of Layer 0.1. Prove: hermiticity of the correlator under Dirac conjugation;
 its behaviour under parity; its support properties in `x`. Prove that the correlator is a
 positive-definite function on the transverse translation group in the sense of
-`TauCeti.Analysis.PositiveDefinite.AddGroup`, which is the input to Layer 1.6.
+`TauCeti.Analysis.PositiveDefinite.AddGroup`, which is the input to the positivity theorem of
+Layer 1.6.
 
 Define the gluon correlator analogously, with the field-strength tensor in place of the quark
 fields and two links, and prove the corresponding hermiticity and parity statements.
@@ -550,10 +551,25 @@ converges.
 
 ### 1.6 Positivity bounds
 
-Assemble the correlator at fixed `x` and `k_T` into a matrix on the tensor product of the quark
-spin space and the hadron spin space, using the positive-definiteness of Layer 0.4. Prove that this
-matrix is positive semidefinite, with
-`EpsilonEridani.Mathematics.DataStructures.Matrix.PosSemidef`.
+This subsection has two parts. The first is linear algebra on the eight values of Layer 1.1 at one
+point and uses nothing else from this roadmap. The second identifies its one hypothesis as a
+property of the correlator and uses Layer 0.4.
+
+**The matrix and its minors.** At fixed `x` and `k_T`, define the spin-density matrix of the eight
+values of Layer 1.1: the four-by-four hermitian matrix of Bacchetta, Boglione, Henneman and Mulders
+on the tensor product of the hadron helicity space and the quark chirality space, in the helicity
+basis of `EpsilonEridani.Particles.Parton.PDF.SpinDensityC`, with the transverse momentum entering
+through `(k_T^x + i k_T^y) / M`. Its definition takes the eight values in the form in which
+Layer 1.1 supplies them, and no second record of the eight functions is introduced. Prove that it
+is the matrix of the Layer 1.1 parametrization: contracting it with the hadron spin-density matrix
+`(1/2)(1 + S . sigma)` and with the chirality matrices of `gamma^+`, `gamma^+ gamma_5` and
+`i sigma^{i+} gamma_5` returns the three displayed projections of Layer 1.1, for every spin vector
+`(S_L, S_T)`, with one stated normalisation constant common to the three. Prove that at `k_T = 0` it is twice the collinear matrix of the triple
+`(f_1, g_1L, h_1)` in `EpsilonEridani.Particles.Parton.PDF.SpinDensityC`.
+
+Characterise its positive semidefiniteness, with
+`EpsilonEridani.Mathematics.DataStructures.Matrix.PosSemidef`, as a finite list of explicit scalar
+inequalities among the eight values, equivalent to the non-negativity of its four eigenvalues.
 
 Derive, as minors of that one matrix:
 
@@ -566,7 +582,17 @@ Derive, as minors of that one matrix:
 - the bounds on `g_1T`, `h_1L^perp` and `h_1T^perp`, including the three-by-three minor that
   couples `h_1T^perp` to the other transversity structures.
 
-Prove each as a corollary with the matrix statement as its only hypothesis, per Convention 11.
+Prove each as a corollary with the positive semidefiniteness of the matrix as its only hypothesis,
+per Convention 11. Prove that the hypothesis does not force the T-odd functions to vanish, by
+exhibiting a positive-semidefinite instance that attains the bound on `f_1T^perp` with `f_1 != 0`.
+
+**Positivity of the correlator matrix.** Prove that the matrix above, evaluated on the eight
+distributions that Layer 1.1 projects out of the correlator of Layer 0.4, is positive
+semidefinite, using the positive-definiteness of Layer 0.4. This is the matrix statement of
+Convention 11, and it is proved once; with it every bound above holds for the distributions
+without hypothesis. The bounds are not complete as statements about the distributions until this
+theorem is proved.
+
 Prove the relation to the collinear bounds of `EpsilonEridani.Particles.Parton.PDF.Positivity`:
 integrating a bound does not give the collinear bound, because of the divergence of Layer 1.5, and
 the correct statement is a bound on the moments. State which of the eight bounds survive the
@@ -603,8 +629,10 @@ limits is taken from `SmallXAndSaturation` and not developed here.
 
 ### Dependencies
 
-Layer 0 in full. `EpsilonEridani.Particles.Parton.TMD.Basic` and `.Reduction`;
-`EpsilonEridani.Particles.Parton.PDF.Positivity`; `EpsilonEridani.QFT.QCD.Basic`;
+Layer 0 in full, except that the first part of Layer 1.6 (the matrix and its minors) depends on
+Layer 1.1 alone. `EpsilonEridani.Particles.Parton.TMD.Basic` and `.Reduction`;
+`EpsilonEridani.Particles.Parton.PDF.Positivity` and `.SpinDensityC`;
+`EpsilonEridani.QFT.QCD.Basic`;
 `EpsilonEridani.Mathematics.DataStructures.Matrix.PosSemidef`;
 `TauCeti.Analysis.PositiveDefinite.AddGroup`; `TauCeti.Probability.Moments.Basic`.
 `SpinStructure` for the collinear `f_1`, `g_1`, `h_1`, `g_T` and `h_L`. `MultiPartonCorrelations`
@@ -1215,7 +1243,9 @@ where marked, an explicitly named hypothesis:
    integral.
 7. `positivity_matrix_psd` and its minors `f1_nonneg`, `abs_g1L_le_f1`, `soffer_tmd`,
    `sivers_bound`, `boer_mulders_bound`, `pretzelosity_bound`: one matrix statement and its
-   corollaries.
+   corollaries. The minors take the positive semidefiniteness of the matrix as their only
+   hypothesis; `positivity_matrix_psd` proves it for the correlator of Layer 0.4, and the item is
+   met only when both are in the library.
 8. `rapidity_divergence_naive`: the naive light-cone correlator's defining integral diverges.
 9. `rapidity_cancellation`: for each of the three regulators of Layer 2.3, the combination of
    distribution, fragmentation function and the square root of the soft factor has a finite limit,
