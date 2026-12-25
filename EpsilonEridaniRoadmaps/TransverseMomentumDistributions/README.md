@@ -564,8 +564,9 @@ Layer 1.1 supplies them, and no second record of the eight functions is introduc
 is the matrix of the Layer 1.1 parametrization: contracting it with the hadron spin-density matrix
 `(1/2)(1 + S . sigma)` and with the chirality matrices of `gamma^+`, `gamma^+ gamma_5` and
 `i sigma^{i+} gamma_5` returns the three displayed projections of Layer 1.1, for every spin vector
-`(S_L, S_T)`, with one stated normalisation constant common to the three. Prove that at `k_T = 0` it is twice the collinear matrix of the triple
-`(f_1, g_1L, h_1)` in `EpsilonEridani.Particles.Parton.PDF.SpinDensityC`.
+`(S_L, S_T)`, with one stated normalisation constant common to the three. Prove that at `k_T = 0`
+it is twice the collinear matrix of the triple `(f_1, g_1L, h_1)` in
+`EpsilonEridani.Particles.Parton.PDF.SpinDensityC`.
 
 Characterise its positive semidefiniteness, with
 `EpsilonEridani.Mathematics.DataStructures.Matrix.PosSemidef`, as a finite list of explicit scalar
