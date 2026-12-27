@@ -144,10 +144,11 @@ structure PerNucleon (ι : Type*) where
 
 variable {ι : Type*}
 
-/-- The per-nucleus densities, `A` times the per-nucleon ones with the momentum fraction rescaled
-by `A`. -/
+/-- The per-nucleus densities `A² f(A x_A)`, the number densities of partons in the whole nucleus
+with respect to the momentum fraction `x_A = x / A`. One factor of `A` counts the nucleons and the
+other is the Jacobian `dx / dx_A`. -/
 def PerNucleon.perNucleus (nuc : Nucleus) (f : PerNucleon ι) : ι → ℝ → ℝ → ℝ :=
-  fun i xA Q2 => nuc.mass * f.d i (nuc.mass * xA) Q2
+  fun i xA Q2 => nuc.mass ^ 2 * f.d i (nuc.mass * xA) Q2
 
 /-- Support in `(0, A]`: the momentum fraction of a per-nucleon nuclear density runs to the mass
 number, not to one. -/

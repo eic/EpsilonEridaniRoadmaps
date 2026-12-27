@@ -109,11 +109,13 @@ nuclear density profiles of Layer 0 under `EpsilonEridani/Particles/Nuclei/Densi
 2. **Densities are per nucleon and the momentum fraction runs to `A`.** The default object is the
    density per nucleon, defined with the per-nucleon momentum `p_N = P_A / A`, so that the momentum
    fraction `x = Q² / (2 p_N · q)` has support on `(0, A]` and the free-nucleon limit of the ratio
-   is the constant function one. The per-nucleus density is `A` times it, with momentum fraction
-   `x_A = x / A` on `(0, 1]`. Both conventions are defined; the rescaling between them is a proved
-   lemma, not a remark. The trap is the factor of `A` and the factor of `A` in the argument being
-   applied inconsistently, which changes a sum rule's right-hand side without changing its
-   appearance.
+   is the constant function one. The per-nucleus density counts the partons of the whole nucleus in
+   the momentum fraction `x_A = x / A` on `(0, 1]`: it is `A` times the per-nucleon density as a
+   measure, and so `A² f(A x_A)` as a function of `x_A`, one factor of `A` counting the nucleons
+   and the other being the Jacobian `dx / dx_A = A`. Both conventions are defined; the rescaling
+   between them is a proved lemma, not a remark. The trap is the nucleon count, the Jacobian and
+   the factor of `A` in the argument being applied inconsistently, which changes a sum rule's
+   right-hand side without changing its appearance.
 
 3. **Every ratio names its denominator, and the denominator is a free nucleon of stated isospin
    content.** `R_i^A` is the per-nucleon nuclear density over the free-nucleon density of the same
@@ -363,13 +365,19 @@ it.
 Fix a nucleus. The *per-nucleon* nuclear parton densities are a family
 `f_i^A : ℝ → ℝ → ℝ`, indexed by parton flavour `i`, of momentum fraction and hard scale, defined
 with respect to the per-nucleon momentum `p_N = P_A / A`. They vanish outside `(0, A]` in the
-momentum-fraction argument. The *per-nucleus* densities are `F_i^A(x_A, Q²) = A f_i^A(A x_A, Q²)`,
-vanishing outside `(0, 1]`.
+momentum-fraction argument. The *per-nucleus* densities are
+`F_i^A(x_A, Q²) = A² f_i^A(A x_A, Q²)`, vanishing outside `(0, 1]`: the number densities of partons
+in the whole nucleus with respect to `x_A = x / A`. One factor of `A` counts the nucleons and the
+other is the Jacobian `dx / dx_A = A`.
 
 Theorem to prove (the rescaling lemma): the two families determine each other, the support
 statements correspond, and for any weight `w` the moment identity
-`∫_0^A w(x) f_i^A(x, Q²) dx = ∫_0^1 w(A x_A) F_i^A(x_A, Q²) dx_A` holds. Every sum rule in Layer 1
-is then proved once and transported.
+`A ∫_0^A w(x) f_i^A(x, Q²) dx = ∫_0^1 w(A x_A) F_i^A(x_A, Q²) dx_A` holds. Its two instances used
+in Layer 1 are `w = 1`, the parton number in the nucleus being `A` times the parton number per
+nucleon, and `w(x) = x`, which with `x = A x_A` reads
+`∫_0^A x f_i^A(x, Q²) dx = ∫_0^1 x_A F_i^A(x_A, Q²) dx_A`: the momentum fraction carried by a
+flavour is the same in both conventions. Every sum rule in Layer 1 is then proved once and
+transported.
 
 ### 0.4 Isospin decomposition
 
