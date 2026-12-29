@@ -513,6 +513,10 @@ measured differs by method, and that is part of the definition.
   used in practice.
 - **Theorem** (`electronMethod_lab_formula`) and (`sigmaMethod_lab_formula`). The corresponding
   reductions. The trap these lemmas avoid is a definition that is only correct in one frame.
+- **Theorem** (`mixedMethod_lab_formula`). In the collider frame with massless beams of energies
+  `E_e` and `E_p`, and a massless scattered lepton of energy `E'` and polar angle `θ` measured from
+  the hadron beam, the mixed-method `x` is `E_e E' (1 + cos θ) / (E_p Σ_h (E_h - p_{z,h}))`. Its
+  `Q²` and `y` are those of `electronMethod_lab_formula` and `hadronicMethod_lab_formula`.
 - **Theorem** (`methods_agree_at_born`). All five methods give the Born invariants when `ℓ = 0`.
   Hypothesis: exact measurement. This is the statement that the methods differ only through
   radiation and resolution, and resolution is out of scope.
