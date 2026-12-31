@@ -594,6 +594,16 @@ Convention 11, and it is proved once; with it every bound above holds for the di
 without hypothesis. The bounds are not complete as statements about the distributions until this
 theorem is proved.
 
+**Projection on a future causal vector.** For a real four-vector `v` with spatial part `v_s`, prove
+that the matrix of `gamma^0 gamma . v` in the chiral basis has the eigenvalues `v^0 + |v_s|` and
+`v^0 - |v_s|`, each with multiplicity two. Deduce that its determinant is `(v . v)^2`, and that it
+is positive semidefinite if and only if `v^0 >= 0` and `v . v >= 0`. Deduce that, under the
+hypotheses of the theorem above, the trace of the forward correlator of Layer 0.4 with `gamma . v`
+is real and non-negative for every such `v`; `f_1 >= 0` is the case of the light-like `v` with
+`gamma . v = gamma^+`. For a space-like `v`, such as the one with `gamma . v = gamma^z`, the matrix
+has eigenvalues of both signs, so positivity of the correlator matrix does not fix the sign of the
+trace.
+
 Prove the relation to the collinear bounds of `EpsilonEridani.Particles.Parton.PDF.Positivity`:
 integrating a bound does not give the collinear bound, because of the divergence of Layer 1.5, and
 the correct statement is a bound on the moments. State which of the eight bounds survive the
@@ -635,6 +645,7 @@ Layer 1.1 alone. `EpsilonEridani.Particles.Parton.TMD.Basic` and `.Reduction`;
 `EpsilonEridani.Particles.Parton.PDF.Positivity` and `.SpinDensityC`;
 `EpsilonEridani.QFT.QCD.Basic`;
 `EpsilonEridani.Mathematics.DataStructures.Matrix.PosSemidef`;
+`Physlib.Relativity.Fermions.Dirac.GammaMatrices` for the Dirac matrices of Layer 1.6;
 `TauCeti.Analysis.PositiveDefinite.AddGroup`; `TauCeti.Probability.Moments.Basic`.
 `SpinStructure` for the collinear `f_1`, `g_1`, `h_1`, `g_T` and `h_L`. `MultiPartonCorrelations`
 for the twist-three correlators. `SmallXAndSaturation` for the small-`x` gluon link structures.
