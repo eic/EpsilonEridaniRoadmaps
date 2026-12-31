@@ -526,6 +526,24 @@ Define `jets m R yCut s` as the terminal multiset of a chosen history, `jetMulti
 cardinality, and prove that `jets` is a function of the input when the distinctness hypothesis
 holds.
 
+**Genericity**: for almost every input no pair distance is tied. Let `V` be
+finite-dimensional, let `g` be symmetric and negative definite on the `g`-orthogonal complement of
+the frame vector, and let that complement, the space of spatial momenta, have dimension at least
+two. Take the `E` scheme, and either the generalised measure of 2.1 with any exponent `p` and any
+`R ≠ 0`, or the Durham measure with `Q² > 0` and any constant beam distance. Prove that at every
+state reachable from the input, at any cut, the distances of two different pairs are distinct and
+no pair distance equals a beam distance, in each of two senses:
+
+- for almost every `n`-tuple of momenta in `V`, with respect to additive Haar measure;
+- for any fixed masses `m_i ≥ 0`, for almost every `n`-tuple of spatial momenta, the energy of
+  each particle being the positive one given by its mass and spatial momentum. This is a separate
+  statement, because the tuples of momenta with fixed masses form a null set in the first sense.
+
+Deduce that in both senses `jets` does not depend on the chosen history for almost every input;
+equal beam distances only change the order in which jets are declared. Show that the hypothesis on
+the dimension is needed: in one spatial dimension every opening angle is `0` or `π`, and three
+momenta in the same direction have three vanishing pair distances.
+
 ### 2.3 The partition property
 
 Every output jet is the recombination of a submultiset of the input, the submultisets are
@@ -631,6 +649,7 @@ change.
 
 Layer 0 for safety and recombination schemes; Layer 1 for the frame and the hemispheres;
 `Mathlib.Order.WellFounded` and `Mathlib.Data.Sym.Sym2`; `TauCeti.Order.Partition.Finpartition`;
+`Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar` for the null sets of 2.2;
 `EpsilonEridani.Generator.Jets` for the refinement target of 2.7 only.
 
 ---
