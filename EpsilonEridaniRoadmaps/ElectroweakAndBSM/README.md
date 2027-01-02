@@ -231,11 +231,12 @@ and `EpsilonEridani.Relativity.CliffordAlgebraExtensions`. This roadmap adds no 
     The trap avoided is the factor of two between a coupling quoted per multiplet and one
     quoted per charge state.
 18. **The resonance denominator is the relativistic fixed-width form.** The direct-channel
-    propagator is `1 / (ŝ - M² + i M Γ)`, in the convention of
-    `EpsilonEridani.Particles.Catalogue.BreitWigner.relativisticPole`, with `Γ` the total width
-    computed in §6.2 from the same couplings. The width is never an independent parameter. The
-    trap avoided is a cross section whose normalisation at the pole contradicts the branching
-    fraction it is multiplied by.
+    propagator is `1 / (ŝ - M² + i M Γ)`, the relativistic one of the two Breit-Wigner conventions
+    that `ParticleData` distinguishes (its Convention 12), with `Γ` the total width computed
+    in §6.2 from the same couplings. The width is never an independent parameter, so every
+    statement that varies the width varies the couplings, and says how. The trap avoided is a
+    cross section whose normalisation at the pole contradicts the branching fraction it is
+    multiplied by.
 19. **The inelasticity is the invariant, and the scattering angle is derived from it.** Every
     leptoquark cross section is a function of `x` and `y = (p·q)/(p·k)` from
     `EpsilonEridani.QFT.Scattering.DIS.Kinematics.Basic`. The relation between `y` and the
@@ -308,17 +309,11 @@ In EpsilonEridani:
 - `EpsilonEridani.QFT.Scattering.DIS.PVES.Electroweak.Representation` — `Multiplet` and
   `GenerationAssignments.standardModel`. The leptoquark classification of Layer 6 is a
   computation on these multiplets.
-- `EpsilonEridani.QFT.Scattering.DIS.PVES.CrossSection.Chirality` — the four-channel chirality
-  decomposition of the neutral-current cross section. The flavour-conserving leptoquark cross
-  section of §6.4 adds one term to the amplitude of each channel and is stated in this
-  decomposition.
-- `EpsilonEridani.QFT.Scattering.DIS.PVES.Electroweak.LeptonicTrace` and
-  `EpsilonEridani.Relativity.Fermions.Dirac.Slash` — the helicity-projected traces from which
-  the leptoquark matrix elements are computed.
-- `EpsilonEridani.Particles.Catalogue.BreitWigner` — the two resonance-denominator conventions
-  and the pole they define; Convention 18 selects one.
-- `EpsilonEridani.QFT.Scattering.Kinematics.PhaseSpace.TwoBody` — the two-body rest-frame
-  measure, used for the widths of §6.2 and the differential cross sections of §6.3.
+
+Layer 6 also consumes four developments that are targets of this collection and not cited here
+as upstream modules: the helicity-projected leptonic traces and the four-channel chirality
+decomposition, which are §1.5 of this roadmap; the two-body phase-space measure, which is
+`EventGeneration` Layer 0.3; and the two Breit-Wigner conventions, which are `ParticleData`'s.
 
 In TauCeti:
 
@@ -1105,8 +1100,10 @@ The theorems to prove:
   admit two channels, one of each lepton chirality; the other six admit one.
 - The electric charges of every component of every multiplet, from `Q = T³ + Y/2`, and for each
   component and each channel the charged-lepton-quark and neutrino-quark pairs it couples to,
-  with the Clebsch-Gordan coefficient of Convention 17. For the two triplets, one component
-  couples to its charged-lepton-quark pair with `√2 λ`.
+  with the Clebsch-Gordan coefficient of Convention 17. The charges so computed are those of
+  the field as listed; the state a lepton-quark pair fuses to is its conjugate, with the
+  opposite charge, and every statement names which of the two it means. For the two triplets,
+  one component couples to its charged-lepton-quark pair with `√2 λ`.
 - The conventional names `S₀`, `S̃₀`, `S₁`, `V_{1/2}`, `Ṽ_{1/2}`, `S_{1/2}`, `S̃_{1/2}`, `V₀`,
   `Ṽ₀`, `V₁`, with a superscript for the lepton chirality, as a bijection between the fourteen
   names and the fourteen channels.
@@ -1114,28 +1111,32 @@ The theorems to prove:
 The basic theory asked for: decidable equality and a `Fintype` instance on the channel type, so
 that every statement quantified over leptoquark types is a finite check; the fermion number as
 a function on it; and the map from a channel and a beam lepton charge to the set of
-(struck-parton, outgoing-parton) species pairs, in the flavour types of
-`EpsilonEridani.Particles.Parton.Flavor`.
+(struck-parton, outgoing-parton) species pairs, in the flavour index type of
+`EpsilonEridani.Particles.Parton.PDF.Basic`.
 
 ### 6.2 Widths and branching fractions
 
 The definitions: the partial width of a leptoquark component of mass `M` to a massless
-lepton-quark pair through one channel with coupling `λ`; the total width as the sum over the
-channels and flavour pairs open to that component; the branching fraction as their ratio.
+lepton-quark pair through one channel with multiplet coupling `λ` and vertex coefficient `C`,
+the Clebsch-Gordan coefficient of §6.1 for that component and that pair; the total width as
+the sum over the channels and flavour pairs open to that component; the branching fraction as
+their ratio.
 
 The theorems to prove:
 
-- The partial width is `λ² M / (16π)` for a scalar and `λ² M / (24π)` for a vector, each
-  computed from the matrix element and the two-body measure of
-  `EpsilonEridani.QFT.Scattering.Kinematics.PhaseSpace.TwoBody`, with the Clebsch-Gordan
-  coefficient of §6.1 squared and multiplying `λ²`. The vector result takes the massive
-  spin-one polarisation sum; the theorem states that the longitudinal term does not contribute
-  for massless fermions.
-- With one lepton flavour and one quark flavour coupled, the branching fraction of each
-  component to its charged-lepton channel is `1` or `1/2`, and the value for each of the
-  fourteen channels is computed from §6.1 — not tabulated.
-- With two lepton flavours coupled through `λ₁` and `λ₂`, the branching fraction to the second
-  is `λ₂² / (λ₁² + λ₂²)` times the single-flavour value.
+- The partial width is `C² λ² M / (16π)` for a scalar and `C² λ² M / (24π)` for a vector, each
+  computed from the matrix element and the two-body measure of `EventGeneration` Layer 0.3.
+  The vector result takes the massive spin-one polarisation sum; the theorem states that the
+  longitudinal term does not contribute for massless fermions.
+- With exactly one channel active and one lepton flavour and one quark flavour coupled, the
+  branching fraction of a component to a charged-lepton-quark pair is `1`, `1/2` or `0`: `0`
+  for the components that couple only to a neutrino-quark pair, and `1` or `1/2` for the rest.
+  The value is computed for every component of every channel from §6.1 — not tabulated.
+- With both channels of a two-channel multiplet active, with couplings `λ_L` and `λ_R`, the
+  branching fraction of each component to its charged-lepton-quark pair as an explicit
+  function of `λ_L² / λ_R²`, reducing to the single-channel values when either vanishes.
+- With one channel active and two lepton flavours coupled through `λ₁` and `λ₂`, the
+  branching fraction to the second is `λ₂² / (λ₁² + λ₂²)` times the single-flavour value.
 - The partial width to a lepton of mass `m`, with the massless result its value at `m = 0`, and
   the threshold `M > m`.
 
@@ -1143,8 +1144,11 @@ The theorems to prove:
 
 The setting: a lepton of flavour `ℓ₁` scatters off a parton of momentum fraction `x`, through a
 leptoquark coupled to `ℓ₁` with `λ₁` and to `ℓ₂ ≠ ℓ₁` with `λ₂`, into a lepton of flavour `ℓ₂`
-and a parton. The partonic invariants are `ŝ = x s` and `û = -x s (1 - y)`, in the massless
-limit, from `EpsilonEridani.QFT.Scattering.DIS.Kinematics.Basic`.
+and a parton. `λ₁` and `λ₂` are the multiplet couplings of Convention 17, and `C₁`, `C₂` are the
+vertex coefficients of §6.1 for the exchanged component at the two vertices, so that the
+couplings entering an amplitude are `C₁ λ₁` and `C₂ λ₂`. The partonic invariants are `ŝ = x s`
+and `û = -x s (1 - y)`, in the massless limit, from
+`EpsilonEridani.QFT.Scattering.DIS.Kinematics.Basic`.
 
 The definitions: the direct-channel amplitude, in which the lepton and the struck parton fuse to
 the leptoquark, and the crossed-channel amplitude, in which the leptoquark is exchanged between
@@ -1153,10 +1157,13 @@ section `dσ̂/dy` of each.
 
 The theorems to prove, each from the helicity-projected traces and not by citation:
 
-- For a scalar, `dσ̂/dy = λ₁² λ₂² ŝ / (64π ((ŝ - M²)² + M² Γ²))` in the direct channel and
-  `dσ̂/dy = λ₁² λ₂² ŝ (1 - y)² / (64π (û - M²)²)` in the crossed channel.
-- For a vector, `dσ̂/dy = λ₁² λ₂² ŝ (1 - y)² / (16π ((ŝ - M²)² + M² Γ²))` in the direct channel
-  and `dσ̂/dy = λ₁² λ₂² ŝ / (16π (û - M²)²)` in the crossed channel.
+- For a scalar, `dσ̂/dy = C₁² C₂² λ₁² λ₂² ŝ / (64π ((ŝ - M²)² + M² Γ²))` in the direct channel
+  and `dσ̂/dy = C₁² C₂² λ₁² λ₂² ŝ (1 - y)² / (64π (û - M²)²)` in the crossed channel.
+- For a vector, `dσ̂/dy = C₁² C₂² λ₁² λ₂² ŝ (1 - y)² / (16π ((ŝ - M²)² + M² Γ²))` in the direct
+  channel and `dσ̂/dy = C₁² C₂² λ₁² λ₂² ŝ / (16π (û - M²)²)` in the crossed channel.
+- For given external particles, charge conservation selects exactly one component of the
+  multiplet, so `C₁` and `C₂` are determined by the channel and the external species and no
+  sum over components arises.
 - The helicity statement behind these forms: the direct-channel scalar amplitude is
   independent of the scattering angle because the initial state has total angular momentum
   zero along the beam, and the direct-channel vector amplitude is proportional to `1 - y`
@@ -1183,41 +1190,53 @@ probes generation `i` and the crossed channel generation `j`, and the theorem st
 
 ### 6.4 Partonic cross sections with the lepton flavour conserved
 
-With `ℓ₂ = ℓ₁` the leptoquark amplitudes interfere with photon and `Z` exchange.
+With `ℓ₂ = ℓ₁` and the outgoing quark of the same flavour as the struck one, the leptoquark
+amplitudes interfere with photon and `Z` exchange. With `ℓ₂ = ℓ₁` and the quark flavour
+changed, they do not: the photon and `Z` vertices conserve quark flavour at tree level, the
+Standard Model amplitude for that final state vanishes, and the cross section is the squared
+term of §6.3 at `ℓ₂ = ℓ₁`. That statement is a theorem of this subsection.
 
-The construction: for each of the four chirality channels of §1.5, the leptoquark contribution
-as an additive term in that channel's amplitude, with the Fierz identity of §6.6 used to bring
-a scalar exchange to current-current form. The cross section is the chirality sum of the
-squared total amplitudes.
+The construction, for conserved quark flavour: for each of the four chirality channels of §1.5,
+the leptoquark contribution as an additive term in that channel's amplitude, with the Fierz
+identity of §6.6 used to bring a scalar exchange to current-current form. The cross section is
+the chirality sum of the squared total amplitudes.
 
-The theorems to prove: the leptoquark couples to exactly one chirality channel per coupling, by
-§6.1; the cross section is the Standard Model cross section of §1.1, plus an interference term
-of second order in `λ`, plus the squared term of §6.3 at `λ₁ = λ₂`; the interference term is
-the Standard Model chiral amplitude times `(ŝ - M²) / ((ŝ - M²)² + M² Γ²)` in the direct
-channel, so it changes sign across the resonance, and times `1 / (û - M²)` in the crossed
-channel; and the decomposition into these three terms is unique as a polynomial
-identity in `λ²`.
+The theorems to prove: a leptoquark channel contributes to exactly one of the four chirality
+channels, the one whose external helicities it couples, by §6.1; expanding the squared total
+amplitude, the cross section is the Standard Model cross section of §1.1, plus an interference
+term carrying two vertex factors `C₁ λ₁ C₂ λ₂`, plus the squared term of §6.3 carrying four;
+and the interference term is the Standard Model chiral amplitude times those vertex factors
+and `(ŝ - M²) / ((ŝ - M²)² + M² Γ²)` in the direct channel, so it changes sign across the
+resonance, and times `1 / (û - M²)` in the crossed channel. The three terms are defined by the
+expansion of the square and are named by their explicit vertex powers; they are not the
+coefficients of a polynomial in the couplings, because by Convention 18 the width in the
+direct-channel denominator depends on the couplings too.
 
 ### 6.5 The narrow-width limit
 
+By Convention 18 the width is a function of the couplings, so the width cannot be sent to zero
+at fixed couplings. The limit is taken along a common scaling: every coupling of the
+leptoquark is `λᵢ = ε gᵢ` with the `gᵢ` fixed, so that `Γ = ε² Γ_g`, every branching fraction
+is independent of `ε`, and `ε → 0` at fixed `M` with `M² < s`.
+
 The construction: the direct-channel hadronic cross section integrated over `x` across the
-resonance.
+resonance, divided by `ε²`.
 
 The theorems to prove:
 
-- As `Γ / M → 0` at fixed `M² < s`, the resonance factor
-  `M Γ / (π ((ŝ - M²)² + M² Γ²))` converges weakly, as a measure in `ŝ`, to the point mass at
-  `M²`. Stated with the weak-convergence vocabulary of Mathlib, with the hypotheses on the test
-  function explicit.
-- Consequently the integrated cross section converges to
-  `(π λ₁² / (4 s)) · q(x₀, M²) · B` for a scalar and twice that for a vector, where
-  `x₀ = M² / s`, `q` is the density of the struck species and `B` is the branching fraction of
-  §6.2 to the observed final state, and with the square of the production vertex's
-  Clebsch-Gordan coefficient multiplying `λ₁²`; the factor of two is derived from the `y`
-  integrals of §6.3 and the widths of §6.2.
-- With a lower cut `y > y_c`, the scalar result is multiplied by `1 - y_c` and the vector
-  result by `(1 - y_c)³`.
-- For `M² > s` the direct-channel pole lies outside the physical region and the limit is zero.
+- As `ε → 0`, the resonance factor `M Γ / (π ((ŝ - M²)² + M² Γ²))` converges weakly, as a
+  measure in `ŝ`, to the point mass at `M²`. Stated with the weak-convergence vocabulary of
+  Mathlib, with the hypotheses on the test function explicit.
+- Consequently, for a density `q` of the struck species that is integrable on the `x` range and
+  continuous at `x₀ = M² / s`, with `x₀` in the interior of that range, the integrated cross
+  section is `ε² (π C₁² g₁² / (4 s)) q(x₀, M²) B + o(ε²)` for a scalar and twice that for a
+  vector. Here `C₁` is the production vertex coefficient and `B` is the branching fraction of
+  §6.2 to the observed final state. The factor of two is derived from the `y` integrals of
+  §6.3 and the widths of §6.2.
+- With a lower cut `y > y_c`, the leading term is multiplied by `1 - y_c` for a scalar and by
+  `(1 - y_c)³` for a vector.
+- For `M² > s` the direct-channel pole lies outside the physical region and the leading term
+  is zero: the integrated cross section is `o(ε²)`.
 
 ### 6.6 The heavy-mass limit and the operators of Layer 3
 
@@ -1230,8 +1249,11 @@ The theorems to prove:
 - For every channel of §6.1, the tree-level two-lepton two-quark amplitude from leptoquark
   exchange equals the amplitude of one four-fermion operator of §3.2 with coefficient
   `c · λ₁ λ₂ / M²`, up to a remainder bounded by an explicit multiple of
-  `max(ŝ, |û|) / M²` times the leading term. The operator and the rational number `c` are
-  computed for each of the fourteen channels.
+  `max(ŝ, |û|) / M² + Γ / M` times the leading term. The second term is present in the direct
+  channel only, where the propagator of Convention 18 tends to `1 / (-M² + i M Γ)` and not to
+  `-1 / M²`; by §6.2 it is of second order in the couplings, and the theorem keeps it in the
+  bound and does not drop it. The operator and the rational number `c`, which includes the
+  vertex coefficients, are computed for each of the fourteen channels.
 - The map from the fourteen channels to the operator space of §3.2 so defined, its image, and
   its kernel modulo the equation-of-motion submodule of §3.3. In particular the pairs of
   channels that map to the same operator are exhibited, which is the precise sense in which a
@@ -1240,7 +1262,8 @@ The theorems to prove:
   `(s λ₁² λ₂² / (64π M⁴)) · x (a f₁(x) + b (1 - y)² f₂(x))`, where `f₁` and `f₂` are the
   densities of the two struck species of §6.3 — a quark and its antiquark, in the order the
   spin and fermion number fix — and `(a, b)` is a pair of rational numbers computed for each
-  channel from the spin and the Clebsch-Gordan coefficients, with the same remainder bound.
+  channel from the spin and the vertex coefficients, with the same remainder bound, width
+  term included.
   This is the cross section of §4.5 for the operator above; the theorem is the equality of the
   two.
 - The `y` dependence separates the two terms: the pair `(a, b)` is determined by the cross
@@ -1248,10 +1271,12 @@ The theorems to prove:
 
 ### Examples
 
-- The channel of `S₀` with a left-handed lepton: its multiplet `(3̄, 1, 2/3, 0)`, the component
-  charge `-1/3`, its couplings to `e⁻ u` and `ν d`, and branching fraction `1/2`.
-- The triplet `S₁`: three components of charges `2/3`, `-1/3`, `-4/3`, with the `-4/3` component
-  coupled to `e⁻ d` by `√2 λ`.
+- The channel of `S₀` with a left-handed lepton: its multiplet `(3̄, 1, 2/3, 0)`, whose field
+  has charge `1/3`. The conjugate state, of charge `-1/3`, is the one an `e⁻ u` pair fuses to;
+  it couples to `e⁻ u` and `ν d`, with branching fraction `1/2` to each.
+- The triplet `S₁`, `(3̄, 3, 2/3, 0)`: field components of charges `4/3`, `1/3`, `-2/3`. Their
+  conjugates have charges `-4/3`, `-1/3`, `2/3`, and the conjugate of charge `-4/3` couples to
+  `e⁻ d` with vertex coefficient `√2`.
 - An electron beam and an `F = 0` leptoquark coupled to first-generation quarks: the direct
   channel has a struck antiquark and the crossed channel a struck quark; for a positron beam the
   two are exchanged.
@@ -1262,14 +1287,14 @@ The theorems to prove:
 
 ### Dependencies
 
-Layers 0, 1, 3 and §4.5. `EpsilonEridani.QFT.Scattering.DIS.PVES.Electroweak.Representation`,
-`.Electroweak.LeptonicTrace`; `EpsilonEridani.QFT.Scattering.DIS.PVES.CrossSection.Chirality`;
+Layers 0, 1 (in particular §1.5), 3 and §4.5.
+`EpsilonEridani.QFT.Scattering.DIS.PVES.Electroweak.Representation`;
 `EpsilonEridani.QFT.Scattering.DIS.Kinematics.Basic`;
-`EpsilonEridani.QFT.Scattering.Kinematics.PhaseSpace.TwoBody`;
-`EpsilonEridani.Particles.Catalogue.BreitWigner`; `EpsilonEridani.Particles.Parton.PDF.Basic`;
-`EpsilonEridani.Relativity.CliffordAlgebraExtensions`,
-`EpsilonEridani.Relativity.Fermions.Dirac.Slash`;
+`EpsilonEridani.Particles.Parton.PDF.Basic`;
+`EpsilonEridani.Relativity.CliffordAlgebraExtensions`;
 `Mathlib.MeasureTheory.Measure.ProbabilityMeasure` for the weak convergence of §6.5.
+`EventGeneration` Layer 0.3 for the two-body measure; `ParticleData` for the Breit-Wigner
+conventions.
 
 ---
 
@@ -1308,7 +1333,9 @@ Layer 5 rests on Layers 1 and 2 for the cross sections and on Layer 4 for the co
 and is the interface layer to the rest of the collection.
 Layer 6 rests on Layer 0 for the multiplets, on Layer 1 for the chirality decomposition, on
 Layer 3 for the operator space its heavy-mass limit lands in, and on §4.5 for the
-flavour-violating cross section that limit reproduces.
+flavour-violating cross section that limit reproduces. Its external dependencies are
+`EventGeneration` (the two-body phase-space measure) and `ParticleData` (the Breit-Wigner
+conventions).
 
 External dependencies, in the order in which they are first needed: `InclusiveStructureFunctions`
 (Layer 1, structure-function decomposition and the parity-odd function), `SpinStructure` (Layer 2,
@@ -1379,18 +1406,20 @@ The roadmap is complete when each of the following is a proved statement in the 
     hypothesis, so that a scheme mismatch is a type-level failure rather than a numerical one.
 24. There are exactly fourteen Lorentz-scalar or Lorentz-vector lepton-quark channels, coupling
     to exactly ten leptoquark multiplets, with the quantum numbers listed in §6.1.
-25. The partial width of a leptoquark to a massless lepton-quark pair is `λ² M / (16π)` for a
-    scalar and `λ² M / (24π)` for a vector.
+25. The partial width of a leptoquark component to a massless lepton-quark pair, through a
+    vertex of multiplet coupling `λ` and vertex coefficient `C`, is `C² λ² M / (16π)` for a
+    scalar and `C² λ² M / (24π)` for a vector.
 26. The four lepton-flavour-changing partonic cross sections of §6.3 hold as equalities of
-    functions of `x`, `y`, `s`, `M`, `Γ` and the couplings, and the direct and crossed terms do
-    not interfere.
+    functions of `x`, `y`, `s`, `M`, `Γ`, the couplings and the vertex coefficients, and the
+    direct and crossed terms do not interfere.
 27. Reversing the beam lepton's charge exchanges the struck quark and antiquark in both
     channels.
-28. In the narrow-width limit the integrated direct-channel cross section is
-    `(π λ₁² / (4 s)) q(M²/s, M²) B` for a scalar and twice that for a vector.
+28. Along the scaling `λᵢ = ε gᵢ` of §6.5, and under its hypotheses on the density, the
+    integrated direct-channel cross section is `ε² (π C₁² g₁² / (4 s)) q(M²/s, M²) B + o(ε²)`
+    for a scalar and twice that for a vector.
 29. The leptoquark amplitude equals the amplitude of a stated four-fermion operator of §3.2 with
-    coefficient `c λ₁ λ₂ / M²`, with an explicit remainder bound, for each of the fourteen
-    channels.
+    coefficient `c λ₁ λ₂ / M²`, with a remainder bounded by an explicit multiple of
+    `max(ŝ, |û|) / M² + Γ / M`, for each of the fourteen channels.
 30. Two distinct channels with the same heavy-mass operator are exhibited.
 
 Two statements in this roadmap are labelled hypotheses and are deliberately *not* acceptance
