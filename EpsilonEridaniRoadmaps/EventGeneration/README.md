@@ -430,8 +430,7 @@ which is what Mathlib's `MeasureTheory` and `Probability` namespaces develop.
   centre-of-mass angle are related by `y = (1 - m²/ŝ)(1 - cos θ*)/2`; the map
   `(y, φ) ↦ (k', p')` at fixed `x` is a measurable bijection from
   `[0, 1 - m²/ŝ] × [0, 2π)` onto the two-body final states of total momentum `k + x p`, up to
-  a null set; and under it the two-body measure of
-  `EpsilonEridani.QFT.Scattering.Kinematics.PhaseSpace.TwoBody` pulls back to
+  a null set; and under it the two-body measure of Layer 0.3 pulls back to
   `dy dφ / (16π²)`, independently of `m`. The photon-exchange coordinates `(x, Q², φ)` are the
   case `m = 0` composed with `Q² = x y s`, with the Jacobian `1/(x s)` stated.
 - The allowed region as a measurable set, with bounds as data: `x_min ≤ x ≤ x_max`,
@@ -440,13 +439,21 @@ which is what Mathlib's `MeasureTheory` and `Probability` namespaces develop.
   inequality on the bounds, `s` and `m` holds; and the photon-exchange region
   `Q² ≥ Q²_min`, `x ≥ Q²_min / s` is the instance with the other bounds trivial.
 - A *hard process* in the sense of Convention 15: a `Fintype` of channels, a region, and a
-  density `f : channel → (x, y) → ℝ≥0∞`, measurable in the point. The total cross section of
-  the process on the region is the integral of the channel sum. Each differential cross
-  section is consumed — from `EpsilonEridani.QFT.Scattering.DIS.CrossSection` and
-  `InclusiveStructureFunctions` for photon exchange, with one channel per struck species, and
-  from `ElectroweakAndBSM` §6.3 for leptoquark exchange, with one channel per
-  (struck species, direct or crossed) pair. This roadmap's statement is only that each *is* a
-  density against `dΦ_2`, which is what Layer 1.5 needs.
+  density `f : channel → (x, y) → ℝ≥0∞`, measurable in the point. The reference measure is
+  fixed once: `f c` is the differential cross section `d²σ_c / (dx dy)`, a density against
+  Lebesgue measure `dx dy` on the region, with the azimuth integrated out. The total cross
+  section of the process on the region is the integral of the channel sum against `dx dy`.
+- Each differential cross section is consumed — from
+  `EpsilonEridani.QFT.Scattering.DIS.CrossSection` and `InclusiveStructureFunctions` for
+  photon exchange, with one channel per struck species, and from `ElectroweakAndBSM` §6.3 for
+  leptoquark exchange, with one channel per (struck species, direct or crossed) pair — and
+  brought to this reference measure by a conversion that is a theorem here. From a density
+  against `dx dQ²`, which is the form of the photon-exchange cross section: multiplication by
+  the Jacobian `x s` of `Q² = x y s`. From a spin- and colour-averaged squared matrix
+  element, which is a density against `dΦ_2` up to the flux: multiplication by the parton
+  density, the flux factor `1 / (2 ŝ)` and `1 / (8π)`, the last being the azimuthal integral
+  of `dΦ_2 = dy dφ / (16π²)`. From a partonic `dσ̂/dy`: multiplication by the parton density
+  alone.
 
 ### 0.5 Observables and their pushforwards
 
@@ -483,8 +490,7 @@ which is what Mathlib's `MeasureTheory` and `Probability` namespaces develop.
 - `Mathlib.Probability.Distributions.Uniform`, `Mathlib.Probability.Kernel.Basic`,
   `.Kernel.Composition.MeasureCompProd`.
 - `EpsilonEridani.QFT.Scattering.DIS.Kinematics.Basic`,
-  `EpsilonEridani.QFT.Scattering.DIS.CrossSection`,
-  `EpsilonEridani.QFT.Scattering.Kinematics.PhaseSpace.TwoBody`.
+  `EpsilonEridani.QFT.Scattering.DIS.CrossSection`.
 - `InclusiveStructureFunctions` and `ElectroweakAndBSM` (its Layer 6) for the cross sections as
   densities; `JetsAndEventShapes` for infrared and collinear safety.
 
@@ -569,11 +575,14 @@ limit theorems.
   is the statement that a generator computes *all* observables at once, and it is the content of
   "a generator is a sample from the cross section".
 
-- The estimator in physical units: the cross section as the weight mean times the proposal
-  volume of the region times a conversion constant from `GeV⁻²` to the quoted unit, carried as
-  an explicit argument with its unit recorded. The theorem is the strong law above with that
-  factor; it is stated because a generator's quoted cross section is this number and not the
-  weight mean.
+- The estimator in physical units: the weights of Layer 1.3 are `f / g` with `g` a normalised
+  proposal density, so their mean over trials already estimates `σ` in the units of `f`, and
+  no volume factor multiplies it. The quoted cross section is that mean times a conversion
+  constant from `GeV⁻²` to the quoted unit, carried as an explicit argument with its unit
+  recorded, and the theorem is the strong law above with that one factor. The separate
+  estimator that averages the raw density `f` over points drawn uniformly on the region is
+  the case `g = 1 / V` with `V` the region's Lebesgue measure, in which the factor `V` is the
+  weight's own denominator and not an additional one; the theorem identifies the two.
 
 ### 1.5 The hard-process sampler
 
@@ -581,11 +590,20 @@ limit theorems.
   a generator on `Ω_k` whose law on `channel × region × [0, 2π)` has density
   `f c (x, y) / (2π σ)` — the process's density normalised, times the flat azimuth.
 - Sampling the point: acceptance–rejection of the channel-summed density `Σ_c f c` against a
-  proposal density `g` on the region and a bound. The theorem that the accepted point has law
-  `Σ_c f c / σ` is the instance of Layer 1.2, with the bound as its hypothesis. Two proposals
-  are specified: the product of log-uniform laws in `(x, Q²)`, whose weight includes the
-  Jacobian of Layer 0.4 and the `x`-dependent width of the `Q²` window; and the uniform law in
-  `(x, y)` on the region.
+  normalised proposal density `g` on the region, both against `dx dy`, and a constant `c` with
+  `Σ_c f c ≤ c g` on the region. The theorem that the accepted point has law `Σ_c f c / σ` is
+  the instance of Layer 1.2, with that inequality — a bound on the ratio to the proposal, not
+  on the density — as its hypothesis. Two proposals are specified.
+- The uniform proposal: the uniform law in `(x, y)` on the region, defined whenever the region
+  has finite non-zero Lebesgue measure.
+- The logarithmic proposal, defined only for a region with `x_min > 0` and `Q²_min > 0`: `x`
+  log-uniform on its range, and then `Q²` log-uniform on the window the region allows at that
+  `x`, conditionally on `x`. It is a kernel composition and not a product law, because the
+  window's endpoints depend on `x`; its density against `dx dy` contains the Jacobian of
+  Layer 0.4 and the reciprocal of the window's logarithmic width, and the theorem states that
+  density. Points `x` at which the window is empty have proposal density zero. For a region
+  with either lower bound zero this proposal does not exist, whatever the target, and the
+  uniform one is used.
 - Sampling the channel: given the accepted point, the label `c` is drawn with probability
   `f c (x, y) / Σ_c' f c' (x, y)`. The theorem: the joint law of the label and the point is the
   specification's. It is the disintegration of a measure on a finite product, through
@@ -595,9 +613,15 @@ limit theorems.
   `ŝ = M² + M Γ tan u` with `u` uniform on the interval that the region's `x` range maps to.
   The theorem that this is the inverse transform of the Cauchy law restricted to that range —
   an instance of Layer 1.1 — and that the resulting weight is bounded on the region when the
-  remaining factors are. For a density that is the sum of a resonant and a non-resonant term,
-  the two-channel mixture of this proposal with a uniform one, as an instance of Layer 1.3's
-  multi-channel theorem, with the weight bounded by a constant independent of `Γ`.
+  remaining factors are, by their bound times the normalisation of the restricted Cauchy law,
+  which is at most `π / (M Γ)`. For a density that is the sum of a resonant and a non-resonant
+  term, the two-channel mixture of this proposal with a uniform one, as an instance of Layer
+  1.3's multi-channel theorem, with the weight bounded by an explicit function of the mixture
+  weights, the bounds on the two numerators, the region's measure and `M Γ`. No bound uniform
+  in `Γ` exists in general, since the mean weight is the integral of the density and that
+  grows as `1 / Γ`; the theorem that the bound is uniform in `Γ` is stated under the
+  additional hypothesis that the resonant numerator is at most a constant times `M Γ`, which
+  holds when it carries a partial width.
 - The flat azimuth: `φ` uniform on `[0, 2π)` independent of the label and the point, by the
   azimuthal symmetry of the unpolarised cross section, with the theorem that the pushforward
   factorises.
@@ -1113,9 +1137,11 @@ for what floating-point arithmetic is and is not.
 - For a process with more than one channel, three further fields: that the implementation's
   per-channel density agrees with `f c` to the stated tolerance, including the scale at which
   each channel's parton density is evaluated; that its label choice uses the ratio of those
-  same values; and that its bound dominates the channel sum on the region. For an outgoing
-  lepton of non-zero mass, the field that its configuration map is Layer 0.4's at that mass,
-  and not the massless map with the mass restored afterwards.
+  same values; and that its bound dominates, on the region, the ratio of the channel sum to its
+  proposal density, with the proposal density written against `dx dy` and so including the
+  coordinate Jacobian of the variables it draws in. For an outgoing lepton of non-zero mass,
+  the field that its configuration map is Layer 0.4's at that mass, and not the massless map
+  with the mass restored afterwards.
 - The kernels: `pQQ`, `pGQ`, `pQG`, `pGG` are the leading-order kernels with the proved colour
   factors; `pQQOver`, `pGGOver`, `pQGOver` are overestimates in the sense of Convention 5, and
   the real theorem that they dominate — `(1 + z²) ≤ 2`, `z/(1−z) + (1−z)/z + z(1−z) ≤ 1/z +
