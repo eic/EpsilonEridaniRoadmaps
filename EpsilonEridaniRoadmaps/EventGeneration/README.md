@@ -61,6 +61,10 @@ Included:
   importance sampling, the weighted estimator and its variance, the effective sample size,
   unweighting against a bound, the cost of a wrong bound, and the price of negative weights —
   each stated as a theorem about a pushforward measure or an integral.
+- The hard process as a density on a product of a finite channel set and a kinematic region:
+  the joint law of the channel label and the kinematic point, its sampling by drawing the point
+  from the channel-summed density and the label from the conditional weights, resonance
+  mappings as inverse transforms, and kinematic cuts as restriction of the measure.
 - The cross-section estimator: the sample mean of weights as an unbiased estimator of the
   integrated cross section, its convergence by the strong law, and its fluctuations by the
   central limit theorem, with the variance that the weight distribution determines.
@@ -88,8 +92,9 @@ Included:
   the hypothesis.
 
 Not included. This roadmap does not define any cross section, structure function or splitting
-kernel: the hard-process cross section is `InclusiveStructureFunctions`' and
-`EpsilonEridani.QFT.Scattering.DIS.CrossSection`'s, the kernels and their evolution are
+kernel: the hard-process cross sections are `InclusiveStructureFunctions`',
+`EpsilonEridani.QFT.Scattering.DIS.CrossSection`'s and, for leptoquark exchange,
+`ElectroweakAndBSM`'s, the kernels and their evolution are
 `CollinearEvolution`'s, and the roadmap consumes them as given. It does not develop
 fragmentation functions, their evolution, or their sum rules — those are `Hadronization`'s —
 and the hadronisation *models* of Layer 4 are built here only as measures whose single-hadron
@@ -217,6 +222,23 @@ Each convention names the trap it avoids.
     continuous-time pure-jump process. Each is built here as a target in the form the upstream
     library would want, so that it can move there without being rewritten, and nothing in this
     roadmap waits for that to happen.
+
+15. **A hard process is data, and the sampler is a function of it.** A process is a finite type
+    of channels, a measurable kinematic region, and a non-negative measurable density on their
+    product; each channel carries the species of its incoming and outgoing partons and of its
+    outgoing lepton. The sampling theorems of Layer 1.5 quantify over this record. The trap
+    avoided is a sampler proved correct for one cross section and then edited to serve another.
+
+16. **A cut is a restriction of the measure, and the cross section it defines is a different
+    number.** The region of Layer 0.4 carries its bounds on `x`, `y` and `Q²` as fields, the
+    law of the generator is the density restricted to the region and normalised, and the
+    estimator of Layer 1.4 estimates the integral over the region. The trap avoided is a
+    cross section quoted without the region it was integrated over.
+
+17. **A channel label is part of the event.** Where a cross section is a sum of non-interfering
+    terms with different parton species, the generator's output is the pair of a label and a
+    configuration, with a joint law. The trap avoided is assigning flavours after the fact from
+    a ratio evaluated at different scales than the density that was sampled.
 
 ## Existing upstream material used by the roadmap
 
@@ -398,21 +420,33 @@ which is what Mathlib's `MeasureTheory` and `Probability` namespaces develop.
   extension by a second rescaling is stated with the theorem that flatness is lost and the
   compensating weight is given.
 
-### 0.4 The hard-process phase space in deep-inelastic kinematics
+### 0.4 The hard-process phase space in lepton-hadron kinematics
 
-- The leading-order final state of lepton–hadron scattering: the scattered lepton and the struck
-  quark, with the configuration parametrised by `(x, Q², φ)` through `DisKinematics` of
-  `EpsilonEridani.QFT.Scattering.DIS.Kinematics.Basic`. The theorem: the map
-  `(x, Q², φ) ↦ (k', p')` is a measurable bijection onto the kinematically allowed region, and
-  the two-body phase-space measure pulls back to `dx dQ² dφ / (…)` with the Jacobian stated
-  explicitly as a function of `x`, `Q²` and `s`.
-- The allowed region as a measurable set: `0 < x ≤ 1`, `0 < y ≤ 1`, `Q² = x y s`, with the
-  boundaries from `W2_eq_with_Q2`. The theorem that `Region` in `EpsilonEridani.Generator.Sampler`,
-  with `Region.xMin`, describes this set in its own coordinates is Layer 6.2's.
-- The differential cross section as a density against this measure, consumed from
-  `EpsilonEridani.QFT.Scattering.DIS.CrossSection` and `InclusiveStructureFunctions`; this
-  roadmap's statement is only that it *is* a density against `dΦ_2`, which is what Layer 1.5
-  needs.
+- The leading-order final state of lepton-hadron scattering: an outgoing lepton of mass
+  `m ≥ 0` and a massless outgoing parton, produced from a massless beam lepton and a massless
+  parton of momentum fraction `x`. The configuration is parametrised by `(x, y, φ)` through
+  `DisKinematics` of `EpsilonEridani.QFT.Scattering.DIS.Kinematics.Basic`, with `ŝ = x s`.
+- The theorems: `Q² = x y s` holds for every `m`; the inelasticity and the lepton-parton
+  centre-of-mass angle are related by `y = (1 - m²/ŝ)(1 - cos θ*)/2`; the map
+  `(y, φ) ↦ (k', p')` at fixed `x` is a measurable bijection from
+  `[0, 1 - m²/ŝ] × [0, 2π)` onto the two-body final states of total momentum `k + x p`, up to
+  a null set; and under it the two-body measure of
+  `EpsilonEridani.QFT.Scattering.Kinematics.PhaseSpace.TwoBody` pulls back to
+  `dy dφ / (16π²)`, independently of `m`. The photon-exchange coordinates `(x, Q², φ)` are the
+  case `m = 0` composed with `Q² = x y s`, with the Jacobian `1/(x s)` stated.
+- The allowed region as a measurable set, with bounds as data: `x_min ≤ x ≤ x_max`,
+  `y_min ≤ y ≤ y_max`, `Q² ≥ Q²_min`, intersected with `0 < x ≤ 1`, `0 < y ≤ 1 - m²/(x s)`.
+  The theorems: the region is measurable; it is non-empty if and only if an explicit
+  inequality on the bounds, `s` and `m` holds; and the photon-exchange region
+  `Q² ≥ Q²_min`, `x ≥ Q²_min / s` is the instance with the other bounds trivial.
+- A *hard process* in the sense of Convention 15: a `Fintype` of channels, a region, and a
+  density `f : channel → (x, y) → ℝ≥0∞`, measurable in the point. The total cross section of
+  the process on the region is the integral of the channel sum. Each differential cross
+  section is consumed — from `EpsilonEridani.QFT.Scattering.DIS.CrossSection` and
+  `InclusiveStructureFunctions` for photon exchange, with one channel per struck species, and
+  from `ElectroweakAndBSM` §6.3 for leptoquark exchange, with one channel per
+  (struck species, direct or crossed) pair. This roadmap's statement is only that each *is* a
+  density against `dΦ_2`, which is what Layer 1.5 needs.
 
 ### 0.5 Observables and their pushforwards
 
@@ -436,6 +470,8 @@ which is what Mathlib's `MeasureTheory` and `Probability` namespaces develop.
 - The leading-order deep-inelastic Jacobian: `dΦ_2 ∝ dx dQ² dφ / (x s)` up to constants — the
   factor the executable generator's first sampler omitted, found by comparing generated events
   against a numerically integrated cross section rather than by inspection.
+- The two-body measure of a massive lepton and a massless parton at `ŝ`, in the coordinates of
+  0.4: total mass `(1 - m²/ŝ) / (8π)`, reducing to `1/(8π)` at `m = 0`.
 
 ### Dependencies
 
@@ -447,9 +483,10 @@ which is what Mathlib's `MeasureTheory` and `Probability` namespaces develop.
 - `Mathlib.Probability.Distributions.Uniform`, `Mathlib.Probability.Kernel.Basic`,
   `.Kernel.Composition.MeasureCompProd`.
 - `EpsilonEridani.QFT.Scattering.DIS.Kinematics.Basic`,
-  `EpsilonEridani.QFT.Scattering.DIS.CrossSection`.
-- `InclusiveStructureFunctions` for the cross section as a density; `JetsAndEventShapes` for
-  infrared and collinear safety.
+  `EpsilonEridani.QFT.Scattering.DIS.CrossSection`,
+  `EpsilonEridani.QFT.Scattering.Kinematics.PhaseSpace.TwoBody`.
+- `InclusiveStructureFunctions` and `ElectroweakAndBSM` (its Layer 6) for the cross sections as
+  densities; `JetsAndEventShapes` for infrared and collinear safety.
 
 ## Layer 1: sampling theorems and the cross-section estimator
 
@@ -532,14 +569,42 @@ limit theorems.
   is the statement that a generator computes *all* observables at once, and it is the content of
   "a generator is a sample from the cross section".
 
+- The estimator in physical units: the cross section as the weight mean times the proposal
+  volume of the region times a conversion constant from `GeV⁻²` to the quoted unit, carried as
+  an explicit argument with its unit recorded. The theorem is the strong law above with that
+  factor; it is stated because a generator's quoted cross section is this number and not the
+  weight mean.
+
 ### 1.5 The hard-process sampler
 
-- The specification: a generator on `Ω_3` whose law is the leading-order cross section of
-  Layer 0.4 as a density against `dΦ_2`, in the coordinates `(x, Q², φ)`. The theorem that
-  acceptance–rejection in `(log x, log Q²)` against a bound, with the Jacobian of Layer 0.4
-  included in the weight, has this law — an instance of Layer 1.2 with the bound hypothesis.
-- The flat azimuth: `φ` uniform on `[0, 2π)` independent of `(x, Q²)`, by the azimuthal symmetry
-  of the unpolarised cross section, with the theorem that the pushforward factorises.
+- The specification: for a hard process of Layer 0.4 with finite non-zero total cross section,
+  a generator on `Ω_k` whose law on `channel × region × [0, 2π)` has density
+  `f c (x, y) / (2π σ)` — the process's density normalised, times the flat azimuth.
+- Sampling the point: acceptance–rejection of the channel-summed density `Σ_c f c` against a
+  proposal density `g` on the region and a bound. The theorem that the accepted point has law
+  `Σ_c f c / σ` is the instance of Layer 1.2, with the bound as its hypothesis. Two proposals
+  are specified: the product of log-uniform laws in `(x, Q²)`, whose weight includes the
+  Jacobian of Layer 0.4 and the `x`-dependent width of the `Q²` window; and the uniform law in
+  `(x, y)` on the region.
+- Sampling the channel: given the accepted point, the label `c` is drawn with probability
+  `f c (x, y) / Σ_c' f c' (x, y)`. The theorem: the joint law of the label and the point is the
+  specification's. It is the disintegration of a measure on a finite product, through
+  `Mathlib.Probability.Kernel.Composition.MeasureCompProd`, and it requires the conditional
+  weights to be formed from the same `f` that was sampled, which Convention 17 names.
+- The resonance mapping: for a density with a factor `1 / ((ŝ - M²)² + M² Γ²)`, the proposal
+  `ŝ = M² + M Γ tan u` with `u` uniform on the interval that the region's `x` range maps to.
+  The theorem that this is the inverse transform of the Cauchy law restricted to that range —
+  an instance of Layer 1.1 — and that the resulting weight is bounded on the region when the
+  remaining factors are. For a density that is the sum of a resonant and a non-resonant term,
+  the two-channel mixture of this proposal with a uniform one, as an instance of Layer 1.3's
+  multi-channel theorem, with the weight bounded by a constant independent of `Γ`.
+- The flat azimuth: `φ` uniform on `[0, 2π)` independent of the label and the point, by the
+  azimuthal symmetry of the unpolarised cross section, with the theorem that the pushforward
+  factorises.
+- The configuration: the map from `(c, x, y, φ)` to a parton configuration of Layer 0.2 — the
+  outgoing lepton and parton from Layer 0.4, with species from the channel, and the beam
+  remnant carrying `(1 - x) p`. The theorem that the total four-momentum of the configuration
+  is `k + p` and that each outgoing particle is on its mass shell.
 - The stated correspondence to `sampleHardPoint` and `weight` is Layer 6.2's; this subsection
   owns only the real-valued specification.
 
@@ -554,6 +619,11 @@ limit theorems.
 - The silent bias: `f(x) = 2x` on `[0,1]` sampled against the bound `c g = 1.5`; the accepted
   law is `min(2x, 1.5)` normalised, and its mean is `0.6111…` rather than `2/3`.
 - Negative weights at fraction `ε = 0.1`: a factor `1.5625` more events for the same precision.
+- A two-channel process with densities `1` and `(1 - y)²` on the unit square in `(x, y)`: the
+  total is `4/3`, the probability of the first label is `3/4`, and conditional on `y` it is
+  `1 / (1 + (1 - y)²)`.
+- The Cauchy mapping on all of `ℝ`: `M² + M Γ tan(π (U - 1/2))` has the Cauchy law with
+  location `M²` and scale `M Γ`, from `Mathlib.Probability.Distributions.Cauchy`.
 
 ### Dependencies
 
@@ -562,7 +632,10 @@ limit theorems.
   `Mathlib.Probability.Distributions.Exponential`, `.Distributions.Uniform`,
   `.Independence.Basic`, `.IdentDistrib`, `.StrongLaw`, `.Moments.Variance`.
 - `TauCeti.Probability.Kernel.Randomization`, `TauCeti.Probability.Process.EmpiricalMeasure`.
-- `EpsilonEridani.QFT.Scattering.DIS.CrossSection` for the density being sampled.
+- `Mathlib.Probability.Distributions.Cauchy`,
+  `Mathlib.Probability.Kernel.Composition.MeasureCompProd`.
+- `EpsilonEridani.QFT.Scattering.DIS.CrossSection` and `ElectroweakAndBSM` §6.3 for the
+  densities being sampled.
 
 ## Layer 2: the Sudakov process and the shower as a Markov process
 
@@ -1025,6 +1098,10 @@ for what floating-point arithmetic is and is not.
   its output is right" — is the honest shape of what a specification can say about code.
 - What the development does *not* claim and never will: that the hypothesis is true. The
   evidence for it is 6.4.
+- `ImplementationCorrespondence` takes as arguments a hard process of Layer 0.4 and the
+  implementation's functions — its density, its bound, its sampler, its configuration map — so
+  that a generator built downstream of `EpsilonEridani.Generator`, with a process this library
+  does not implement, states its own instance. The fields and the theorem are unchanged.
 
 ### 6.2 The correspondence, field by field
 
@@ -1033,6 +1110,12 @@ for what floating-point arithmetic is and is not.
   `weightBound` is a bound in the sense of Layer 1.2 *if* the grid scan's maximum times the
   safety factor dominates the true supremum — a claim the scan does not prove, stated as the
   field it is. `sampleHardPoint` is the acceptance–rejection of Layer 1.2.
+- For a process with more than one channel, three further fields: that the implementation's
+  per-channel density agrees with `f c` to the stated tolerance, including the scale at which
+  each channel's parton density is evaluated; that its label choice uses the ratio of those
+  same values; and that its bound dominates the channel sum on the region. For an outgoing
+  lepton of non-zero mass, the field that its configuration map is Layer 0.4's at that mass,
+  and not the massless map with the mass restored afterwards.
 - The kernels: `pQQ`, `pGQ`, `pQG`, `pGG` are the leading-order kernels with the proved colour
   factors; `pQQOver`, `pGGOver`, `pQGOver` are overestimates in the sense of Convention 5, and
   the real theorem that they dominate — `(1 + z²) ≤ 2`, `z/(1−z) + (1−z)/z + z(1−z) ≤ 1/z +
@@ -1097,6 +1180,13 @@ for what floating-point arithmetic is and is not.
   implementation had been compared against. The roadmap states the correctness of
   `mergeScales` and the `y₂₃` attribute as a correspondence field with the specification written
   out, so that the comparison has a third thing to be made against.
+- The decisive observables for a multi-channel hard process: the estimated cross section on the
+  region against the numerically integrated density; the marginal law of `y` at fixed `x`,
+  which for the leptoquark process of `ElectroweakAndBSM` §6.3 distinguishes the flat and
+  `(1 - y)²` terms; and the label frequencies against the ratio of the per-channel integrals.
+  In the heavy-mass limit of `ElectroweakAndBSM` §6.6 all three have closed forms in the
+  parton densities, which is the prediction independent of the implementation that Layer 6.4
+  requires.
 
 ### Examples
 
@@ -1227,6 +1317,15 @@ discharged, in the order the layers make available.
     (Layer 6.1.)
 20. **The overestimates dominate.** `(1 + z²)/(1 − z) ≤ 2/(1 − z)`, `z/(1 − z) + (1 − z)/z +
     z(1 − z) ≤ 1/z + 1/(1 − z)`, and `z² + (1 − z)² ≤ 1` on `(0, 1)`. (Layer 6.2.)
+21. **The massive two-body coordinates.** For an outgoing lepton of mass `m` and a massless
+    parton at `ŝ`, `dΦ_2` pulls back to `dy dφ / (16π²)` on `y ∈ [0, 1 - m²/ŝ]`. (Layer 0.4.)
+22. **The channel label has the right joint law.** Drawing the point from `Σ_c f c` normalised
+    and the label from `f c / Σ_c' f c'` gives the law with density `f c / σ` on the product.
+    (Layer 1.5.)
+23. **The resonance mapping.** `M² + M Γ tan u`, with `u` uniform on the stated interval, has
+    the Cauchy law restricted to the region's `ŝ` range. (Layer 1.5.)
+24. **The generated configuration conserves momentum.** The configuration of Layer 1.5 has
+    total four-momentum `k + p` for every `(c, x, y, φ)` in the region. (Layer 1.5.)
 
 ## References
 
