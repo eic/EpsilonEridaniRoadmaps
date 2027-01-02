@@ -558,8 +558,18 @@ in different types.
 - **Theorem** (`tailSupport_explicit`). For each method, `tailSupport` is described explicitly as a
   region in the `(x, Q²)` plane bounded by the kinematic boundaries of
   `EpsilonEridani.QFT.Scattering.DIS.Kinematics.Bounds` and by the vanishing of the photon energy.
-  Its closure contains `(x_r, Q²_r)`, and it degenerates to that point as the photon energy bound
-  goes to zero.
+  Its closure contains `(x_r, Q²_r)`. For a target with `p² > 0` the photon energy is bounded in the
+  target rest frame, by a bound `ω` on `p·ℓ`, and the support degenerates to that point as
+  `ω → 0`.
+- **Theorem** (`tailSupport_massless_target`). For a massless target, `p² = 0`, such as the hadron
+  beam of a collider frame with massless beams, a bound on `p·ℓ` does not bound the photon energy,
+  since a photon `ℓ = c p` along the target has `p·ℓ = 0` at every energy, and the support does not
+  degenerate. Let `(x_r, Q²_r, y_r)` be the electron-method invariants of
+  `(k, p, k')` with `k'² = k²`, `p·k' > 0` and `p·(k - k') > 0`. For every `ω ≥ 0`, including
+  `ω = 0`, and for emission from either lepton line, the electron-method tail support contains the
+  true invariants `x = x_r + c`, `Q² = Q²_r + 2 c p·(k - k')`, `y = y_r` for all
+  `0 ≤ c ≤ 1 - x_r`. At `c = 1 - x_r` it meets the elastic line. The mixed and Sigma methods
+  reconstruct these events at the same point, so their supports there contain the same invariants.
 - **Theorem** (`tailSupport_reaches_elastic`). For the electron method the tail support reaches the
   elastic line `x = 1` whenever `y_r` exceeds an explicitly given threshold. This is the statement
   that at large inelasticity the observed cross section receives a contribution from elastic
